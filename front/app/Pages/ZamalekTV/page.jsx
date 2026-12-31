@@ -240,7 +240,7 @@ export default function ZamalekTVPage() {
                                 </h2>
                                 <p className="text-2xl text-muted-foreground font-medium opacity-60">من القناة الرسمية على يوتيوب</p>
                             </div>
-                            <Link href={zamalekChannelData.link} target="_blank" className="px-10 py-4 rounded-2xl bg-primary text-foreground font-black text-sm uppercase tracking-widest hover:shadow-2xl hover:shadow-primary/30 transition-all">
+                            <Link href={zamalekChannelData.link} target="_blank" className="px-10 py-4 rounded-2xl bg-primary text-primary-foreground font-black text-sm uppercase tracking-widest hover:shadow-2xl hover:shadow-primary/30 transition-all">
                                 مشاهدة المزيد
                             </Link>
                         </div>
@@ -313,7 +313,7 @@ export default function ZamalekTVPage() {
                 {/* Programs Section - Updated */}
                 <section className="py-32 max-w-7xl mx-auto px-6">
                     <div className="flex items-center gap-6 mb-20">
-                        <div className="w-20 h-20 rounded-3xl bg-primary text-foreground flex items-center justify-center shadow-2xl shadow-primary/30">
+                        <div className="w-20 h-20 rounded-3xl bg-primary text-primary-foreground flex items-center justify-center shadow-2xl shadow-primary/30">
                             <TvMinimal className="w-10 h-10" />
                         </div>
                         <h2 className="text-5xl md:text-7xl font-black tracking-tighter">

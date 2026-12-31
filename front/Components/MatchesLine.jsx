@@ -1,75 +1,179 @@
-'use client'
+'use client';
 
-import { useState, useMemo } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import useSWR from 'swr'
-import axios from 'axios'
-import { ChevronLeft, ChevronRight, Loader2, Calendar, MapPin, Award } from 'lucide-react'
-import Link from 'next/link'
-import Match from './Match'
+import { useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import useSWR from 'swr';
+import axios from 'axios';
+import { ChevronLeft, ChevronRight, Calendar, MapPin, Award } from 'lucide-react';
+import Link from 'next/link';
+import Match from './Match';
+import { zamalekMatches } from '@/utils/data';
 
-const fetcher = url => axios.get(url).then(res => res.data)
+const fetcher = (url) => axios.get(url, { timeout: 5000 }).then((res) => res.data);
+
+const AVAILABLE_TEAM_LOGOS = new Set([
+  'al-ahly.png',
+  'al-masry.png',
+  'bank.png',
+  'ceramica.png',
+  'enppi.png',
+  'future.png',
+  'ghazl.png',
+  'gouna.png',
+  'harras.png',
+  'ismaily.png',
+  'ittiha.png',
+  'kahraba.png',
+  'mokawloon.png',
+  'petrojet.png',
+  'pharco.png',
+  'pyramids.png',
+  'smouha.png',
+  'talaea.png',
+  'wadi degla.png',
+  'zamalek.png',
+  'zed.png',
+]);
+
+function resolveTeamLogo(logoFile) {
+  if (!logoFile) return '/zsc.png';
+  if (logoFile.startsWith('http') || logoFile.startsWith('/')) return logoFile;
+  if (AVAILABLE_TEAM_LOGOS.has(logoFile.toLowerCase())) return `/teams/${logoFile}`;
+  return '/zsc.png';
+}
+
+export function normalizeFallbackMatches() {
+  return zamalekMatches.map((m, idx) => {
+    const isHome = m.matchType === 'Home';
+    const isFinished = m.status === 'Finished';
+    let homeGoals = null;
+    let awayGoals = null;
+    if (m.result && m.result.includes('-')) {
+      const cleanScore = m.result.split('(')[0].trim();
+      const [g1, g2] = cleanScore.split('-').map((n) => parseInt(n.trim(), 10));
+      if (!Number.isNaN(g1) && !Number.isNaN(g2)) {
+        homeGoals = isHome ? g1 : g2;
+        awayGoals = isHome ? g2 : g1;
+      }
+    }
+
+    const zamalekTeam = { id: 1040, name: 'الزمالك', logo: '/teams/zamalek.png' };
+    const opponentTeam = {
+      id: 9000 + idx,
+      name: m.opponent,
+      logo: resolveTeamLogo(m.opponentLogo),
+    };
+
+    return {
+      fixture: {
+        id: idx + 1,
+        date: `${m.date}T${m.time || '19:00'}:00`,
+        status: {
+          short: isFinished ? 'FT' : 'NS',
+          long: isFinished ? 'نهاية المباراة' : 'لم تبدأ بعد',
+        },
+        venue: { name: m.stadium, city: m.city },
+      },
+      league: { name: m.competition },
+      teams: {
+        home: isHome ? zamalekTeam : opponentTeam,
+        away: isHome ? opponentTeam : zamalekTeam,
+      },
+      goals: { home: homeGoals, away: awayGoals },
+    };
+  });
+}
 
 export default function MatchesSlider() {
-  const { data: fixtures, error, isLoading } = useSWR(`${process.env.NEXT_PUBLIC_BACK_URL}/api/fixtures`, fetcher)
-  const [current, setCurrent] = useState(0)
+  const apiUrl = process.env.NEXT_PUBLIC_BACK_URL
+    ? `${process.env.NEXT_PUBLIC_BACK_URL}/api/fixtures`
+    : null;
+  const { data: fixtures, isLoading } = useSWR(apiUrl, fetcher, {
+    shouldRetryOnError: false,
+    revalidateOnFocus: false,
+  });
+  const [current, setCurrent] = useState(0);
 
-  const displayFixtures = useMemo(() => fixtures?.slice(0, 8) || [], [fixtures])
-  const total = displayFixtures.length
-  const activeMatch = displayFixtures[current]
+  const fallbackFixtures = useMemo(() => normalizeFallbackMatches(), []);
+
+  const displayFixtures = useMemo(() => {
+    const source = Array.isArray(fixtures) && fixtures.length > 0 ? fixtures : fallbackFixtures;
+    return source.slice(0, 8);
+  }, [fixtures, fallbackFixtures]);
+
+  const total = displayFixtures.length;
+  const safeIndex = current >= total ? 0 : current;
+  const activeMatch = displayFixtures[safeIndex];
 
   const nextSlide = () => {
-    if (!total) return
-    setCurrent((prev) => (prev + 1) % total)
-  }
+    if (!total) return;
+    setCurrent((prev) => (prev + 1) % total);
+  };
 
   const prevSlide = () => {
-    if (!total) return
-    setCurrent((prev) => (prev === 0 ? total - 1 : prev - 1))
+    if (!total) return;
+    setCurrent((prev) => (prev === 0 ? total - 1 : prev - 1));
+  };
+
+  if (isLoading && !total) {
+    return (
+      <section className="py-16 bg-card/50 border-y border-border" dir="rtl">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <div className="h-[340px] rounded-3xl bg-card border border-border animate-pulse" />
+        </div>
+      </section>
+    );
   }
 
-  if (error) return <div className="py-16 text-center text-red-500 font-medium">فشل تحميل المباريات. يرجى المحاولة لاحقاً.</div>
-  
-  if (isLoading || !total) return (
-    <div className="py-24 flex items-center justify-center">
-      <Loader2 className="w-8 h-8 text-primary animate-spin" />
-    </div>
-  )
-
-  // تنسيق التاريخ والوقت للمباراة الحالية
-  const matchDate = activeMatch ? new Date(activeMatch.fixture.date).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'short' }) : ''
-  const matchTime = activeMatch ? new Date(activeMatch.fixture.date).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : ''
+  const matchDate = activeMatch
+    ? new Date(activeMatch.fixture.date).toLocaleDateString('ar-EG', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'short',
+      })
+    : '';
+  const matchTime = activeMatch
+    ? new Date(activeMatch.fixture.date).toLocaleTimeString('ar-EG', {
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    : '';
 
   return (
-    <section className="py-16 bg-[#0B0B0C] text-white overflow-hidden" dir="rtl">
+    <section
+      className="py-16 bg-card/50 text-foreground border-y border-border overflow-hidden relative"
+      dir="rtl"
+      aria-label="مباريات نادي الزمالك"
+    >
       <div className="container mx-auto px-4 max-w-4xl relative">
-        
-        {/* الهيدر أو عنوان القسم */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 border-b border-white/5 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 border-b border-border pb-5">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+            <h2 className="text-2xl md:text-3xl font-black font-heading tracking-tight flex items-center gap-2.5">
               <span className="w-2 h-6 bg-primary rounded-full inline-block" />
-              مباريات <span className="text-primary">الزمالك</span>
+              مباريات <span className="text-primary italic">الزمالك</span>
             </h2>
-            <p className="text-xs text-white/50 mt-1">تابع آخر وأحدث مواجهات الفارس الأبيض أولاً بأول</p>
+            <p className="text-xs font-medium text-muted-foreground mt-1">
+              تابع مواعيد ونتائج مواجهات الفارس الأبيض في جميع المسابقات
+            </p>
           </div>
-          
-          {/* عداد السلايدر والتحكم */}
+
           <div className="flex items-center gap-4 self-end sm:self-auto">
-            <span className="text-xs font-mono text-white/40">
-              <strong className="text-white text-sm">{current + 1}</strong> / {total}
+            <span className="text-xs font-mono text-muted-foreground">
+              <strong className="text-foreground text-sm">{safeIndex + 1}</strong> / {total}
             </span>
             <div className="flex gap-1.5">
-              <button 
+              <button
+                type="button"
                 onClick={prevSlide}
-                className="w-9 h-9 flex items-center justify-center rounded-lg border border-white/10 bg-white/5 hover:bg-primary transition-colors duration-200"
+                className="w-9 h-9 flex items-center justify-center rounded-xl border border-border bg-card hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
                 aria-label="المباراة السابقة"
               >
                 <ChevronRight size={18} />
               </button>
-              <button 
+              <button
+                type="button"
                 onClick={nextSlide}
-                className="w-9 h-9 flex items-center justify-center rounded-lg border border-white/10 bg-white/5 hover:bg-primary transition-colors duration-200"
+                className="w-9 h-9 flex items-center justify-center rounded-xl border border-border bg-card hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
                 aria-label="المباراة التالية"
               >
                 <ChevronLeft size={18} />
@@ -78,58 +182,54 @@ export default function MatchesSlider() {
           </div>
         </div>
 
-        {/* عرض السلايدر الاحترافي البسيط */}
-        <div className="relative min-h-[380px] md:min-h-[320px] flex flex-col justify-between gap-6 bg-gradient-to-b from-white/[0.03] to-transparent border border-white/[0.06] rounded-2xl p-6 md:p-8 backdrop-blur-md">
-          
+        <div className="relative min-h-[340px] flex flex-col justify-between gap-6 bg-card border border-border rounded-3xl p-6 md:p-8 shadow-xl">
           <AnimatePresence mode="wait">
-            <motion.div
-              key={current}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
-              className="grid md:grid-cols-[1fr_auto_1fr] items-center gap-8 w-full"
-            >
-              {/* المكون الفرعي لعرض الفريقين والنتيجة */}
-              <div className="md:col-span-3 flex justify-center py-2">
-                <div className="w-full max-w-[500px]">
-                  <Match match={activeMatch} />
-                </div>
-              </div>
-
-              {/* تفاصيل إضافية سريعة ومبسطة أسفل كرت المباراة */}
-              <div className="md:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-white/[0.05] text-xs text-white/70">
-                <div className="flex items-center gap-2 bg-white/[0.02] p-2.5 rounded-xl border border-white/[0.04]">
-                  <Calendar size={15} className="text-primary shrink-0" />
-                  <span className="truncate">{matchDate} - {matchTime}</span>
-                </div>
-                
-                <div className="flex items-center gap-2 bg-white/[0.02] p-2.5 rounded-xl border border-white/[0.04]">
-                  <MapPin size={15} className="text-primary shrink-0" />
-                  <span className="truncate">{activeMatch?.fixture?.venue?.name || 'ملعب المباراة'}</span>
+            {activeMatch && (
+              <motion.div
+                key={safeIndex}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22 }}
+                className="flex flex-col gap-6 w-full"
+              >
+                <div className="flex justify-center py-2">
+                  <div className="w-full max-w-[520px]">
+                    <Match match={activeMatch} />
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-2 col-span-2 sm:col-span-1 bg-white/[0.02] p-2.5 rounded-xl border border-white/[0.04]">
-                  <Award size={15} className="text-primary shrink-0" />
-                  <span className="truncate">{activeMatch?.league?.name || 'بطولة رسمية'}</span>
-                </div>
-              </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-border text-xs text-muted-foreground font-bold">
+                  <div className="flex items-center gap-2 bg-background p-3 rounded-xl border border-border">
+                    <Calendar size={15} className="text-primary shrink-0" />
+                    <span className="truncate">{matchDate} - {matchTime}</span>
+                  </div>
 
-            </motion.div>
+                  <div className="flex items-center gap-2 bg-background p-3 rounded-xl border border-border">
+                    <MapPin size={15} className="text-primary shrink-0" />
+                    <span className="truncate">{activeMatch?.fixture?.venue?.name || 'استاد القاهرة الدولي'}</span>
+                  </div>
+
+                  <div className="flex items-center gap-2 bg-background p-3 rounded-xl border border-border">
+                    <Award size={15} className="text-primary shrink-0" />
+                    <span className="truncate">{activeMatch?.league?.name || 'بطولة رسمية'}</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
           </AnimatePresence>
         </div>
 
-        {/* زر الانتقال لجميع المباريات بلمسة أنيقة */}
         <div className="mt-8 text-center">
-          <Link 
-            href="/Pages/Fixtures" 
-            className="inline-flex items-center justify-center text-xs font-semibold text-white/60 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 rounded-full px-6 py-2.5 transition-all duration-200"
+          <Link
+            href="/Pages/Fixtures"
+            className="inline-flex items-center justify-center gap-2 text-xs font-black text-foreground hover:text-primary-foreground bg-card hover:bg-primary border border-border hover:border-primary rounded-full px-7 py-3 transition-all duration-200 shadow-sm"
           >
-            عرض جدول المباريات بالكامل
+            <span>عرض جدول المباريات بالكامل</span>
+            <ChevronLeft size={15} />
           </Link>
         </div>
-
       </div>
     </section>
-  )
+  );
 }

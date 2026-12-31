@@ -2,125 +2,139 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { socialLinks, sponsers } from '@/utils/data';
+import { sponsorCategories, socialLinks } from '@/utils/data';
 import Link from 'next/link';
-import { ArrowUpRight, Send, Copyright, Star, ShieldAlert, Hexagon, ChevronLeft } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Send, Copyright, Star, ShieldAlert, Hexagon, ChevronLeft, CheckCircle2 } from 'lucide-react';
+import { useTheme } from '@/app/hooks/useThemeHook';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
-  
+  const [subscribed, setSubscribed] = useState(false);
+  const { theme } = useTheme();
+  const isDarkTheme = theme === 'away' || theme === 'third';
+
+  const allSponsors = sponsorCategories.flatMap((c) => c.items);
+
   const handleSubscribe = (e) => {
     e.preventDefault();
     if (!email) return;
-    // Mock subscription logic
-    alert('تم الاشتراك بنجاح في النشرة البيضاء!');
+    setSubscribed(true);
     setEmail('');
+    setTimeout(() => setSubscribed(false), 4500);
   };
 
   return (
-    <footer className="relative bg-background text-foreground overflow-hidden w-full" dir="rtl" aria-label="تذييل الصفحة">
-      {/* Structural Decor & Top Borders */}
-      <div className="absolute top-0 left-0 w-full h-3 flex flex-col gap-[3px] z-20">
-        <div className="h-[4px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-90 shadow-[0_0_15px_rgba(227,27,35,0.8)] w-full" />
-        <div className="h-[4px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-90 shadow-[0_0_15px_rgba(227,27,35,0.8)] w-full" />
-      </div>
+    <footer
+      className="relative bg-background text-foreground overflow-hidden w-full border-t border-border"
+      dir="rtl"
+      aria-label="تذييل الصفحة"
+    >
+      {/* Signature Zamalek Twin Stripes Top Accent */}
+      <div className="w-full h-2 zsc-twin-stripes" />
 
-      {/* Cinematic Background Lighting */}
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] opacity-20 pointer-events-none mix-blend-overlay z-0" />
-      <div className="absolute top-0 right-1/2 translate-x-1/2 w-[800px] h-[300px] bg-primary/10 rounded-full blur-[150px] pointer-events-none z-0" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-red-900/10 rounded-full blur-[120px] pointer-events-none z-0" />
-
-      {/* Hero-Style Newsletter Banner */}
-      <div className="relative z-10 container mx-auto px-6 md:px-12 pt-24 pb-16">
-        <div className="bg-gradient-to-tr from-card to-background border border-foreground/5 rounded-[3rem] p-10 md:p-16 relative overflow-hidden group shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_30px_60px_-15px_rgba(0,0,0,1)]">
-          <div className="absolute top-0 right-0 w-64 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 blur-[80px] rounded-full pointer-events-none group-hover:bg-primary/20 transition-all duration-700" />
-          
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-12 relative z-10">
-            <div className="flex-1 space-y-6">
-              <div className="flex items-center gap-3 text-primary font-black uppercase tracking-[0.2em] text-[10px]">
-                <ShieldAlert size={14} className="animate-pulse" />
-                <span>البيت الملكي</span>
+      {/* Newsletter Banner */}
+      <div className="relative z-10 container mx-auto px-4 md:px-8 max-w-7xl pt-16 pb-12">
+        <div className="bg-card border border-border rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden shadow-xl">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
+            <div className="flex-1 space-y-3">
+              <div className="inline-flex items-center gap-2 text-primary font-black text-xs">
+                <ShieldAlert size={14} />
+                <span>البيت الملكي • النشرة الإخبارية</span>
               </div>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black font-heading tracking-tighter leading-tight italic">
-                اشترك في النشرة <span className="text-transparent bg-clip-text bg-gradient-to-b from-primary to-red-800">البيضاء</span>
+              <h2 className="text-3xl md:text-5xl font-black font-heading tracking-tight">
+                اشترك في النشرة <span className="text-primary italic">البيضاء</span>
               </h2>
-              <p className="text-sm md:text-base font-bold opacity-50 max-w-lg leading-loose">
-                كن أول من يعلم بصفقات نادي الزمالك، ومواعيد المباريات، والأخبار الرسمية، والمنتجات الحصرية مباشرة في صندوق الوارد الخاص بك.
+              <p className="text-sm font-medium text-muted-foreground max-w-lg leading-relaxed">
+                كن أول من يعلم بصفقات نادي الزمالك، مواعيد المباريات، الأخبار الرسمية، ومنتجات المتجر الحصرية.
               </p>
             </div>
-            
-            <div className="w-full lg:w-[450px]">
-              <form onSubmit={handleSubscribe} className="relative group/input flex bg-foreground/5 border border-foreground/10 p-2 rounded-[2rem] backdrop-blur-xl transition-all focus-within:border-primary/50 focus-within:shadow-[0_0_30px_rgba(227,27,35,0.2)]">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="أدخل بريدك الإلكتروني"
-                  aria-label="البريد الإلكتروني للنشرة الإخبارية"
-                  required
-                  className="flex-1 bg-transparent border-none py-5 px-6 outline-none text-foreground font-bold placeholder:text-foreground/30"
-                />
-                <button 
-                  type="submit" 
-                  className="px-8 bg-primary rounded-3xl text-white font-black text-xs uppercase tracking-widest hover:scale-105 active:scale-95 transition-all flex items-center gap-3 shadow-lg shadow-primary/30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+
+            <div className="w-full lg:w-[440px]">
+              {subscribed ? (
+                <div className="flex items-center gap-3 p-5 rounded-2xl bg-primary/10 border border-primary/30 text-primary font-black text-sm">
+                  <CheckCircle2 size={20} />
+                  <span>تم تسجيل بريدك بنجاح في النشرة الرسمية لنادي الزمالك!</span>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleSubscribe}
+                  className="flex bg-background border border-border p-1.5 rounded-2xl focus-within:border-primary transition-all shadow-sm"
                 >
-                  <span>اشترك</span>
-                  <Send size={16} />
-                </button>
-              </form>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="أدخل بريدك الإلكتروني"
+                    aria-label="البريد الإلكتروني للنشرة الإخبارية"
+                    required
+                    className="flex-1 bg-transparent border-none py-3 px-4 outline-none text-sm text-foreground font-bold placeholder:text-muted-foreground"
+                  />
+                  <button
+                    type="submit"
+                    className="px-6 py-3 bg-primary hover:bg-primary-hover rounded-xl text-primary-foreground font-black text-xs transition-all flex items-center gap-2 cursor-pointer"
+                  >
+                    <span>اشترك</span>
+                    <Send size={14} />
+                  </button>
+                </form>
+              )}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16 py-16 border-t border-foreground/5">
-          
+      <div className="container mx-auto px-4 md:px-8 max-w-7xl relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 py-12 border-t border-border">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-8">
-            <Link href="/" className="inline-flex items-end gap-6 group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-3xl" aria-label="الرئيسية لنادي الزمالك">
-              <div className="relative w-24 h-24 bg-gradient-to-br from-foreground/10 to-transparent backdrop-blur-md rounded-3xl p-4 border border-foreground/10 shadow-[0_15px_30px_-5px_rgba(0,0,0,0.5)] transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110">
-                <Image src="/zsc.png" alt="Zamalek SC شعار" fill className="object-contain p-2 relative z-10" />
-                <div className="absolute inset-0 bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="lg:col-span-4 space-y-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-4 group focus-visible:outline-none"
+              aria-label="الصفحة الرئيسية لنادي الزمالك"
+            >
+              <div className="relative w-16 h-16 bg-card rounded-2xl p-2 border border-border shadow-md transition-transform duration-300 group-hover:scale-105">
+                <Image src="/zsc.png" alt="Zamalek SC شعار" fill className="object-contain p-2" />
               </div>
-              <div className="pb-1">
-                <h3 className="text-3xl lg:text-4xl font-black font-heading tracking-tighter leading-none italic drop-shadow-[0_0_15px_rgba(0,0,0,0.8)]">ZAMALEK <span className="text-primary italic">SC</span></h3>
-                <p className="text-[10px] font-black uppercase tracking-[0.5em] text-foreground/30 mt-2">White Knights • 1911</p>
+              <div>
+                <h3 className="text-2xl font-black font-display tracking-tight leading-none">
+                  ZAMALEK <span className="text-primary">SC</span>
+                </h3>
+                <p className="text-[11px] font-bold text-muted-foreground mt-1">
+                  White Knights • Est. 1911
+                </p>
               </div>
             </Link>
-            
-            <p className="text-sm font-bold opacity-40 leading-relaxed max-w-sm italic border-r-2 border-primary/30 pr-4">
-              "الزمالك ليس مجرد نادي، هو مدرسة الفن والهندسة.. هو تاريخ مرصع بالذهب، وهوية تتناقلها الأجيال لتظل الفرسان البيضاء هي رمز الوفاء."
+
+            <p className="text-sm font-medium text-muted-foreground leading-relaxed max-w-sm border-r-2 border-primary/50 pr-4">
+              «الزمالك ليس مجرد نادٍ، بل مدرسة الفن والهندسة.. تاريخ مرصع بالبطولات وهوية تتناقلها الأجيال.»
             </p>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               {socialLinks.map((social, idx) => (
                 <Link
                   key={idx}
                   href={social.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`تابعنا على وسائل التواصل الاجتماعي`}
-                  className="w-12 h-12 rounded-2xl bg-foreground/5 border border-foreground/5 flex items-center justify-center text-foreground/50 hover:bg-primary hover:border-primary hover:text-white hover:scale-110 hover:-translate-y-2 transition-all duration-500 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  aria-label="تابعنا على منصات التواصل الاجتماعي"
+                  className="w-10 h-10 rounded-xl bg-card border border-border flex items-center justify-center text-muted-foreground hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all"
                 >
-                  <span className="scale-125">{social.icon}</span>
+                  {social.icon}
                 </Link>
               ))}
             </div>
           </div>
 
-          {/* Links Columns */}
-          <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-10">
+          {/* Links Columns (All Verified Routes) */}
+          <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
             <FooterNavGroup
-              title="النادي الملكي"
+              title="النادي والمنشآت"
               links={[
-                { name: 'عن الزمالك', href: '/Pages/About' },
+                { name: 'عن الزمالك (1911)', href: '/Pages/About' },
+                { name: 'استاد القاهرة الدولي', href: '/Pages/Stadium' },
                 { name: 'مجلس الإدارة', href: '/Pages/Directors' },
+                { name: 'فروع النادي', href: '/Pages/Branches' },
                 { name: 'عضوية النادي', href: '/Pages/Membership' },
-                { name: 'شبكة الكشافين', href: '/Pages/Scouting' },
-                { name: 'تواصل معنا', href: '/Pages/CallUs' },
               ]}
             />
             <FooterNavGroup
@@ -134,79 +148,103 @@ const Footer = () => {
               ]}
             />
             <FooterNavGroup
-              title="تغطية إعلامية"
+              title="المركز الإعلامي"
               links={[
                 { name: 'أحدث الأخبار', href: '/Pages/News' },
                 { name: 'معرض الصور', href: '/Pages/Photos' },
                 { name: 'قناة الزمالك', href: '/Pages/ZamalekTV' },
-                { name: 'المركز الإعلامي', href: '/Pages/MediaCenter' },
+                { name: 'متحف البطولات', href: '/Pages/Measum' },
                 { name: 'منطقة الجماهير', href: '/Pages/FanZone' },
               ]}
             />
             <FooterNavGroup
-              title="المتجر الرسمي"
+              title="الشركاء والخدمات"
               links={[
-                { name: 'أطقم المباريات', href: '/Pages/Store' },
-                { name: 'ملابس التمرين', href: '/Pages/Store' },
-                { name: 'إكسسوارات', href: '/Pages/Store' },
-                { name: 'تخفيضات', href: '/Pages/Store' },
+                { name: 'الرعاة الرسميون', href: '/Pages/Sponsors' },
+                { name: 'المتجر الرسمي', href: '/Pages/Store' },
+                { name: 'جدول المباريات', href: '/Pages/Fixtures' },
+                { name: 'الأسئلة الشائعة', href: '/Pages/FAQ' },
+                { name: 'تواصل معنا', href: '/Pages/CallUs' },
               ]}
             />
           </div>
         </div>
 
-        {/* Global Partners */}
-        <div className="py-16 mt-8 border-y border-foreground/5 relative">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 h-full w-[2px] bg-gradient-to-b from-transparent via-primary/20 to-transparent pointer-events-none hidden md:block" />
-          
-          <div className="flex flex-col items-center gap-10">
-            <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[1em] text-foreground/40 bg-foreground/5 px-6 py-2 rounded-full border border-foreground/10 backdrop-blur-sm shadow-inner">
+        {/* Verified Global Partners Strip */}
+        <div className="py-10 border-y border-border">
+          <div className="flex flex-col items-center gap-6">
+            <Link
+              href="/Pages/Sponsors"
+              className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary bg-card px-5 py-2 rounded-full border border-border transition-colors"
+            >
               <Hexagon size={12} className="text-primary" />
-              <span>Official Global Partners</span>
-              <Hexagon size={12} className="text-primary" />
-            </div>
-            
-            <div className="flex flex-wrap justify-center items-center gap-x-16 gap-y-12 w-full max-w-5xl">
-              {sponsers.map((sponsor, idx) => (
-                <div
-                  key={idx}
-                  className="group flex flex-col items-center justify-center w-36 h-20 md:w-48 md:h-24 opacity-40 grayscale hover:opacity-100 hover:grayscale-0 hover:scale-110 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                >
-                  <div className="relative w-full h-full p-2">
-                     {typeof sponsor === 'string' ? (
-                        <Image src={sponsor} alt="شريك رسمي" fill className="object-contain drop-shadow-md dark:drop-shadow-[0_0_12px_rgba(255,255,255,0.3)] dark:brightness-110" sizes="192px" />
-                      ) : (
-                        <>
-                          <Image src={sponsor.light} alt="شريك رسمي" fill className="object-contain dark:hidden drop-shadow-sm" sizes="192px" />
-                          <Image src={sponsor.dark} alt="شريك رسمي" fill className="object-contain hidden dark:block drop-shadow-[0_0_12px_rgba(255,255,255,0.3)] brightness-110" sizes="192px" />
-                        </>
-                      )}
-                  </div>
-                </div>
-              ))}
+              <span>الشركاء والرعاة الرسميون لنادي الزمالك</span>
+            </Link>
+
+            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 w-full">
+              {allSponsors
+                .filter((s) => !s.brandBadge)
+                .map((sponsor) => {
+                  const src = sponsor.logoLight
+                    ? isDarkTheme
+                      ? sponsor.logoDark || sponsor.logoLight
+                      : sponsor.logoLight
+                    : sponsor.logo;
+                  const needsDarkPlate = !isDarkTheme && sponsor.darkPlatePreferred;
+                  const needsLightPlate = isDarkTheme && sponsor.lightPlatePreferred;
+                  return (
+                    <Link
+                      key={sponsor.id}
+                      href="/Pages/Sponsors"
+                      title={sponsor.name}
+                      className={`group relative w-28 h-12 flex items-center justify-center rounded-xl transition-all hover:scale-105 ${
+                        needsDarkPlate
+                          ? 'bg-zinc-900 px-3 py-1.5'
+                          : needsLightPlate
+                          ? 'bg-white px-3 py-1.5'
+                          : ''
+                      }`}
+                    >
+                      <div className="relative w-full h-full">
+                        <Image
+                          src={src}
+                          alt={sponsor.name}
+                          fill
+                          sizes="120px"
+                          className={`object-contain opacity-80 group-hover:opacity-100 transition-opacity ${
+                            sponsor.invertOnLight ? 'sponsor-invert-on-light' : ''
+                          }`}
+                        />
+                      </div>
+                    </Link>
+                  );
+                })}
             </div>
           </div>
         </div>
 
-        {/* Absolute Bottom Signature Bar */}
-        <div className="py-10 flex flex-col md:flex-row items-center justify-between gap-8 opacity-60">
-          <div className="flex items-center gap-3 text-xs font-bold text-foreground/80">
+        {/* Bottom Copyright Bar */}
+        <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2 font-bold">
             <Copyright size={14} className="text-primary" />
-            <span>{new Date().getFullYear()} نادي الزمالك المصري. جميع الحقوق محفوظة.</span>
+            <span>{new Date().getFullYear()} نادي الزمالك للألعاب الرياضية. جميع الحقوق محفوظة.</span>
           </div>
 
-          <div className="flex gap-6 text-[10px] font-black uppercase tracking-[0.2em]">
-            <Link href="/Pages/Privacy" className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:underline">Privacy Policy</Link>
-            <Link href="/Pages/Terms" className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:underline">Terms of Service</Link>
-            <Link href="/Pages/Cookies" className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:underline">Cookie Settings</Link>
+          <div className="flex gap-5 text-xs font-bold">
+            <Link href="/Pages/Privacy" className="hover:text-primary transition-colors">
+              سياسة الخصوصية
+            </Link>
+            <Link href="/Pages/Terms" className="hover:text-primary transition-colors">
+              الشروط والأحكام
+            </Link>
+            <Link href="/Pages/Cookies" className="hover:text-primary transition-colors">
+              ملفات الارتباط
+            </Link>
           </div>
 
-          <div className="flex items-center gap-3 text-[10px] font-black tracking-widest italic">
-            <span className="opacity-40 uppercase">Developed by</span>
-            <div className="flex items-center gap-2 bg-foreground/5 border border-foreground/10 px-4 py-2 rounded-xl group hover:bg-foreground/10 transition-colors">
-              <Star size={12} className="text-primary group-hover:animate-spin-slow" />
-              <span className="text-foreground">PRO DESIGN HUB</span>
-            </div>
+          <div className="flex items-center gap-2 text-[11px] font-black">
+            <Star size={12} className="text-primary" />
+            <span className="font-display">ZAMALEK SC DIGITAL</span>
           </div>
         </div>
       </div>
@@ -215,20 +253,23 @@ const Footer = () => {
 };
 
 const FooterNavGroup = ({ title, links }) => (
-  <div className="space-y-8">
-    <h4 className="text-[12px] font-black uppercase tracking-widest text-primary flex items-center gap-2">
-      <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+  <div className="space-y-4">
+    <h4 className="text-xs font-black text-primary flex items-center gap-2">
+      <span className="w-2 h-2 bg-primary rounded-full" />
       {title}
     </h4>
-    <nav className="flex flex-col gap-5">
-      {links.map((link, idx) => (
+    <nav className="flex flex-col gap-2.5">
+      {links.map((link) => (
         <Link
-          key={idx}
+          key={link.name}
           href={link.href}
-          className="text-[15px] font-bold text-foreground/40 hover:text-foreground transition-all hover:translate-x-[-10px] flex items-center justify-between group focus-visible:outline-none focus-visible:text-primary focus-visible:ring-1 focus-visible:ring-primary rounded-lg px-2 py-1"
+          className="text-xs font-bold text-muted-foreground hover:text-foreground transition-all flex items-center justify-between group py-0.5"
         >
           <span>{link.name}</span>
-          <ChevronLeft size={16} className="opacity-0 group-hover:opacity-100 group-hover:text-primary transition-all -translate-x-4 group-hover:translate-x-0" />
+          <ChevronLeft
+            size={14}
+            className="opacity-0 group-hover:opacity-100 text-primary transition-opacity"
+          />
         </Link>
       ))}
     </nav>
@@ -236,4 +277,3 @@ const FooterNavGroup = ({ title, links }) => (
 );
 
 export default Footer;
-

@@ -7,9 +7,9 @@ import { Trophy, Award, ShieldCheck, ChevronUp, ChevronDown, Sliders, Info, Zap,
 import useSWR from 'swr';
 import axios from 'axios';
 import TitleSection from '@/Components/TitleSection';
-import { zamalekTopGoalsLiveSeasson , zamalekAssistsLiveSeasson , cleanSheatsLiveSeasson } from '@/utils/data';
+import { zamalekTable, zamalekTopGoalsLiveSeasson, zamalekAssistsLiveSeasson, cleanSheatsLiveSeasson } from '@/utils/data';
 
-const fetcher = url => axios.get(url).then(res => res.data);
+const fetcher = (url) => axios.get(url, { timeout: 5000 }).then((res) => res.data);
 
 const ICONS = {
   goals: <Trophy size={18} className="text-yellow-500" />,
@@ -18,8 +18,41 @@ const ICONS = {
 };
 
 export default function LeagueTablePage() {
-  const { data: standings, error, isLoading } = useSWR(`${process.env.NEXT_PUBLIC_BACK_URL}/api/standings`, fetcher);
+  const apiUrl = process.env.NEXT_PUBLIC_BACK_URL
+    ? `${process.env.NEXT_PUBLIC_BACK_URL}/api/standings`
+    : null;
+  const { data: apiStandings, isLoading } = useSWR(apiUrl, fetcher, {
+    shouldRetryOnError: false,
+    revalidateOnFocus: false,
+  });
   const [sortConfig, setSortConfig] = useState({ key: 'points', direction: 'desc' });
+
+  const standings = useMemo(() => {
+    if (Array.isArray(apiStandings) && apiStandings.length > 0) return apiStandings;
+    return zamalekTable.map((row, idx) => {
+      const isZamalek = row.team?.toLowerCase().includes('zamalek');
+      return {
+        rank: idx + 1,
+        team: {
+          id: isZamalek ? 1040 : 8000 + idx,
+          name: row.team,
+          logo: row.Logo ? `/teams/${row.Logo}` : '/zsc.png',
+        },
+        all: {
+          played: row.played,
+          win: row.won,
+          draw: row.drawn,
+          lose: row.lost,
+          goals: {
+            for: row.goals_for,
+            against: row.goals_against,
+          },
+        },
+        goalsDiff: row.goal_difference,
+        points: row.points,
+      };
+    });
+  }, [apiStandings]);
 
   const sortedTable = useMemo(() => {
     if (!standings) return [];
@@ -45,8 +78,7 @@ export default function LeagueTablePage() {
     }));
   };
 
-  if (error) return <div className="min-h-screen flex items-center justify-center text-red-500">Failed to load standings</div>;
-  if (isLoading) return (
+  if (isLoading && !standings.length) return (
     <div className="min-h-screen flex items-center justify-center bg-background">
       <Loader2 className="w-12 h-12 text-primary animate-spin" />
     </div>
@@ -128,7 +160,7 @@ export default function LeagueTablePage() {
                           </td>
                           <td className="p-6">
                             <div className="flex items-center gap-4">
-                              <div className="relative w-10 h-10 rounded-full border border-border bg-foreground shadow-sm transition-transform group-hover:scale-110">
+                              <div className="relative w-10 h-10 rounded-full border border-border bg-white shadow-sm transition-transform group-hover:scale-110">
                                 <Image src={team.team.logo} alt={team.team.name} fill className="object-contain p-2" />
                               </div>
                               <span className={`font-black ${isZamalek ? 'text-primary' : ''}`}>{team.team.name}</span>
@@ -142,7 +174,7 @@ export default function LeagueTablePage() {
                           <td className="p-6 text-center font-bold opacity-40">{team.all.goals.against}</td>
                           <td className="p-6 text-center font-black">{team.goalsDiff}</td>
                           <td className="p-6 text-center">
-                            <div className={`inline-flex items-center justify-center w-12 h-10 rounded-xl font-black font-heading text-lg ${isZamalek ? 'bg-primary text-foreground shadow-lg shadow-primary/30' : 'bg-card border border-border'
+                            <div className={`inline-flex items-center justify-center w-12 h-10 rounded-xl font-black font-heading text-lg ${isZamalek ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/30' : 'bg-card border border-border'
                               }`}>
                               {team.points}
                             </div>

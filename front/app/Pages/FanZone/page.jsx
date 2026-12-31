@@ -70,7 +70,7 @@ export default function FanZonePage() {
               <h2 className="text-5xl font-black font-heading tracking-tight italic">خلفيات <span className="text-primary">الـمـلوك</span></h2>
               <p className="text-xl font-bold opacity-40 max-w-xl">زين هاتفك وجهازك بأجمل تصاميم وخلفيات نادي الزمالك الحصرية بجودة عالية.</p>
             </div>
-            <button className="h-16 px-10 border-2 border-primary text-primary rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-primary hover:text-foreground transition-all flex items-center gap-4">
+            <button className="h-16 px-10 border-2 border-primary text-primary rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all flex items-center gap-4">
               <span>View Full Gallery</span>
               <Camera size={18} />
             </button>
@@ -186,7 +186,7 @@ function ChantItem({ title, duration }) {
 function InteractiveFeature({ icon, title, desc, action }) {
   return (
     <div className="p-12 bg-card border border-border rounded-[4rem] group hover:border-primary transition-all flex flex-col h-full shadow-2xl overflow-hidden relative">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full group-hover:bg-primary transition-all translate-x-12 -translate-y-12 group-hover:translate-x-0 group-hover:translate-y-0" />
+      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full group-hover:bg-primary hover:text-primary-foreground transition-all translate-x-12 -translate-y-12 group-hover:translate-x-0 group-hover:translate-y-0" />
       <div className="relative z-10 flex flex-col h-full">
         <div className="w-20 h-20 rounded-3xl bg-muted text-foreground flex items-center justify-center mb-10 group-hover:bg-foreground group-hover:text-primary transition-all">
           {icon}

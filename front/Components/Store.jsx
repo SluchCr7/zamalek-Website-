@@ -102,7 +102,7 @@ export default function ZamalekKitShowcase() {
           </motion.div>
           <h2 className="text-4xl md:text-6xl font-black font-heading tracking-tighter mb-6">درع <span className="text-primary italic">الفرسان</span></h2>
           <p className="text-sm md:text-lg font-bold opacity-60 max-w-2xl leading-relaxed">
-            استعرض الأطقم الرسمية لموسم 2025. جودة استثنائية وتصميم يعبر عن الهوية الملكية لنادي قرن حقيقي.
+            استعرض الأطقم الرسمية لموسم 2025/2026. جودة استثنائية وتصميم يعبر عن الهوية الملكية لنادي قرن حقيقي.
           </p>
         </div>
 
@@ -241,11 +241,11 @@ export default function ZamalekKitShowcase() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 w-full">
-                  <button className="flex-1 py-5 rounded-2xl bg-primary text-white font-black hover:bg-primary-hover transition-all shadow-xl shadow-primary/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                    أضف إلى السلة
-                  </button>
-                  <button className="flex-1 py-5 rounded-2xl bg-muted border border-border font-black hover:bg-border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                    دليل المقاسات
+                  <Link href="/Pages/Store" className="flex-1 py-5 rounded-2xl bg-primary text-primary-foreground text-center font-black hover:bg-primary-hover transition-all shadow-xl shadow-primary/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    زيارة المتجر الرسمي
+                  </Link>
+                  <button onClick={() => setSelected(null)} className="flex-1 py-5 rounded-2xl bg-muted border border-border font-black hover:bg-border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    إغلاق
                   </button>
                 </div>
               </div>

@@ -144,7 +144,7 @@ export default function SportsSelectionPage() {
                                         </div>
 
                                         <div className="absolute bottom-8 inset-x-8">
-                                            <div className="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 transition-transform">
+                                            <div className="w-14 h-14 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 transition-transform">
                                                 {sport.icon}
                                             </div>
                                             <h3 className="text-3xl font-black font-heading text-white italic mb-2">{sport.name}</h3>

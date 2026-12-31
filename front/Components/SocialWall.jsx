@@ -142,7 +142,7 @@ const SocialWall = () => {
                     <div className="h-px w-20 bg-border hidden md:block" />
                     <Link 
                       href="/Pages/Videos" 
-                      className="px-10 py-4 rounded-full border border-primary text-primary hover:bg-primary hover:text-white font-black transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="px-10 py-4 rounded-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground font-black transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       استكشف المزيد من الميديا
                     </Link>

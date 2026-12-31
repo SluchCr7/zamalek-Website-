@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Music, VolumeX, Volume2 } from 'lucide-react';
+import { VolumeX, Volume2 } from 'lucide-react';
 
 export default function ZamalekSongButton() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -14,77 +14,62 @@ export default function ZamalekSongButton() {
     if (isPlaying) {
       audioRef.current.pause();
     } else {
-      audioRef.current.play();
+      audioRef.current.play().catch(() => {});
     }
     setIsPlaying(!isPlaying);
   };
 
   return (
     <div
-      className="fixed bottom-10 left-32 z-[100]"
+      className="fixed bottom-6 left-24 z-[95]"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <audio
-        ref={audioRef}
-        src="/zamaleksong.mp3"
-        preload="auto"
-        loop
-      />
+      <audio ref={audioRef} src="/zamaleksong.mp3" preload="none" loop />
 
       <motion.button
+        type="button"
         onClick={togglePlay}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        className={`relative w-14 h-14 flex items-center justify-center rounded-full shadow-2xl transition-all duration-500 ${isPlaying
-            ? 'bg-primary text-foreground shadow-primary/40'
-            : 'bg-card text-foreground border border-border shadow-black/10'
-          }`}
+        aria-label={isPlaying ? 'إيقاف نشيد الزمالك' : 'تشغيل نشيد الزمالك'}
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.94 }}
+        className={`relative w-12 h-12 flex items-center justify-center rounded-full shadow-xl transition-all duration-300 cursor-pointer ${
+          isPlaying
+            ? 'bg-primary text-primary-foreground'
+            : 'bg-card text-foreground border border-border'
+        }`}
       >
         <AnimatePresence mode="wait">
           {isPlaying ? (
             <motion.div
               key="playing"
-              initial={{ opacity: 0, rotate: -45 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              exit={{ opacity: 0, rotate: 45 }}
-              className="relative"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
             >
-              <Volume2 size={24} />
-              {/* Sound Waves Animation */}
-              <div className="absolute -top-1 -right-1 flex gap-0.5">
-                {[1, 2, 3].map((i) => (
-                  <motion.div
-                    key={i}
-                    animate={{ height: [4, 12, 4] }}
-                    transition={{ duration: 0.5, repeat: Infinity, delay: i * 0.1 }}
-                    className="w-0.5 bg-foreground rounded-full"
-                  />
-                ))}
-              </div>
+              <Volume2 size={20} />
             </motion.div>
           ) : (
             <motion.div
               key="paused"
-              initial={{ opacity: 0, rotate: -45 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              exit={{ opacity: 0, rotate: 45 }}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
             >
-              <VolumeX size={24} className="opacity-60" />
+              <VolumeX size={20} className="text-muted-foreground" />
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Hover Label */}
         <AnimatePresence>
           {isHovered && (
             <motion.div
-              initial={{ opacity: 0, x: -10 }}
+              initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -10 }}
-              className="absolute right-full mr-4 px-4 py-2 rounded-xl bg-foreground text-background text-[10px] font-black uppercase tracking-widest whitespace-nowrap pointer-events-none"
+              exit={{ opacity: 0, x: -8 }}
+              className="absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-popover border border-border text-foreground text-[11px] font-black whitespace-nowrap pointer-events-none shadow-lg"
             >
-              {isPlaying ? 'إيقاف النشيد' : 'تشغيل نشيد النادي'}
+              {isPlaying ? 'إيقاف النشيد' : 'نشيد الزمالك'}
             </motion.div>
           )}
         </AnimatePresence>

@@ -94,7 +94,7 @@ function DirectorCard({ director, size = 'md', featured = false, index = 0 }) {
         {/* Social Hover */}
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 flex gap-4">
           {[Instagram, Twitter, Linkedin].map((Icon, i) => (
-            <a key={i} href="#" className="w-10 h-10 rounded-xl bg-primary text-foreground flex items-center justify-center hover:scale-110 transition-all">
+            <a key={i} href="#" className="w-10 h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center hover:scale-110 transition-all">
               <Icon size={18} />
             </a>
           ))}
@@ -102,7 +102,7 @@ function DirectorCard({ director, size = 'md', featured = false, index = 0 }) {
 
         {/* Badge */}
         {featured && (
-          <div className="absolute top-6 right-6 p-4 rounded-2xl bg-primary/90 text-foreground shadow-2xl shadow-primary/40">
+          <div className="absolute top-6 right-6 p-4 rounded-2xl bg-primary/90 text-primary-foreground shadow-2xl shadow-primary/40">
             <Award size={24} />
           </div>
         )}
@@ -112,7 +112,7 @@ function DirectorCard({ director, size = 'md', featured = false, index = 0 }) {
       <div className="mt-8 space-y-2 px-4 translate-y-2 group-hover:translate-y-0 transition-all">
         <h3 className={`${config.text} font-black font-heading leading-tight`}>{director.name}</h3>
         <p className="text-sm font-bold text-primary uppercase tracking-widest">{director.position}</p>
-        <div className="w-8 h-1 bg-border mx-auto rounded-full group-hover:w-24 group-hover:bg-primary transition-all duration-500" />
+        <div className="w-8 h-1 bg-border mx-auto rounded-full group-hover:w-24 group-hover:bg-primary hover:text-primary-foreground transition-all duration-500" />
       </div>
     </motion.div>
   );

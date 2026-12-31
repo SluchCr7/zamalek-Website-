@@ -161,7 +161,7 @@ export default function MembershipPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full h-20 bg-primary text-foreground rounded-3xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl shadow-primary/40 flex items-center justify-center gap-4 hover:-translate-y-1 transition-all disabled:opacity-50"
+                    className="w-full h-20 bg-primary text-primary-foreground rounded-3xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl shadow-primary/40 flex items-center justify-center gap-4 hover:-translate-y-1 transition-all disabled:opacity-50"
                   >
                     {submitting ? 'PROCESSING...' : 'SEND APPLICATION'}
                     <Zap size={18} />
@@ -189,7 +189,7 @@ export default function MembershipPage() {
                 <h3 className="text-3xl font-black font-heading">تم استلام طلبك!</h3>
                 <p className="text-lg font-bold opacity-60">سيتواصل معك أحد ممثلي إدارة العضويات لإتمام إجراءات التعاقد واستلام البطاقات.</p>
               </div>
-              <button onClick={() => setSuccessOpen(false)} className="w-full h-16 bg-muted rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-primary hover:text-foreground transition-all">CLOSE</button>
+              <button onClick={() => setSuccessOpen(false)} className="w-full h-16 bg-muted rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all">CLOSE</button>
             </motion.div>
           </div>
         )}
@@ -232,7 +232,7 @@ function PlanCard({ plan, selected, onClick }) {
 
       {plan.popular && (
         <div className="absolute top-8 left-8 rotate-[-90deg] origin-top-left -translate-x-full">
-          <span className={`px-4 py-1.5 rounded-full text-[8px] font-black uppercase tracking-widest ${selected ? 'bg-foreground text-primary' : 'bg-primary text-foreground'}`}>MOST POPULAR</span>
+          <span className={`px-4 py-1.5 rounded-full text-[8px] font-black uppercase tracking-widest ${selected ? 'bg-foreground text-primary' : 'bg-primary text-primary-foreground'}`}>MOST POPULAR</span>
         </div>
       )}
 

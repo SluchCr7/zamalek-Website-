@@ -94,10 +94,10 @@ export default function ZamalekAchievements() {
         <div className="mt-20 text-center w-full justify-center flex items-center">
           <Link 
             href="/Pages/Champions"
-            className="inline-flex items-center gap-4 px-10 py-5 rounded-full border border-border font-black text-sm hover:bg-primary hover:text-white hover:border-primary transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex items-center gap-4 px-10 py-5 rounded-full border border-border font-black text-sm hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <History size={18} />
-            <span>استكشف السجل الكامل للبطولات (114 عام)</span>
+            <span>استكشف السجل الكامل للبطولات (115 عام)</span>
           </Link>
         </div>
       </div>

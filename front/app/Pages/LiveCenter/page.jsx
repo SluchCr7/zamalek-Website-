@@ -150,7 +150,7 @@ export default function LiveCenterPage() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-6 py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${activeTab === tab.id
-                ? 'bg-primary text-white shadow-xl shadow-primary/20'
+                ? 'bg-primary text-primary-foreground shadow-xl shadow-primary/20'
                 : 'hover:bg-muted opacity-60 hover:opacity-100'
               }`}
             >
@@ -334,7 +334,7 @@ export default function LiveCenterPage() {
                           <div className="flex justify-between items-center w-full z-10 mb-2">
                             <span className="font-black text-lg flex items-center gap-3">
                               {player}
-                              {isVotedThis && <span className="p-1 rounded-full bg-primary text-white text-[9px]"><Check size={10} /></span>}
+                              {isVotedThis && <span className="p-1 rounded-full bg-primary text-primary-foreground text-[9px]"><Check size={10} /></span>}
                             </span>
                             <span className="font-heading font-black text-xl text-primary">{hasVoted ? `${pct}%` : 'تصويت'}</span>
                           </div>

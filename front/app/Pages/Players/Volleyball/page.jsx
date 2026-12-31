@@ -19,7 +19,7 @@ export default function VolleyballPage() {
     const staff = zamalekVolleyball2025.coachingStaff;
 
     return (
-        <div className="min-h-screen bg-background text-foreground" dir="rtl">
+        <div className="min-h-screen w-full bg-background text-foreground" dir="rtl">
 
             {/* Cinematic Hero */}
             <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
@@ -67,6 +67,18 @@ export default function VolleyballPage() {
                 </div>
             </section>
 
+            <aside className="container mx-auto px-4 pt-6" aria-label="تاريخ بيانات الفريق">
+                <div className="mx-auto flex max-w-5xl items-start gap-3 rounded-2xl border border-amber-500/25 bg-amber-500/5 p-4 text-right">
+                    <Calendar size={18} className="mt-0.5 shrink-0 text-amber-600" />
+                    <div className="space-y-1">
+                        <p className="text-sm font-black">بيانات قائمة موسم {zamalekVolleyball2025.season}</p>
+                        <p className="text-xs leading-6 text-muted-foreground">
+                            آخر تحديث مسجل: {zamalekVolleyball2025.lastTechnicalUpdate}. هذه قائمة ثابتة وليست تحديثاً مباشراً، ولا تتضمن إحصاءات فردية موثقة.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
             {/* Navigation Filter */}
             <section className="sticky top-20 z-[50] bg-background/80 backdrop-blur-3xl border-b border-border py-6">
                 <div className="container mx-auto px-4 flex justify-center gap-6">
@@ -108,8 +120,8 @@ export default function VolleyballPage() {
                                     </header>
 
                                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                                        {players.map((player, pIdx) => (
-                                            <div key={pIdx} className="group relative">
+                                        {players.map((player) => (
+                                            <div key={player.name} className="group relative">
                                                 <div className="absolute inset-0 bg-blue-500/10 rounded-[3rem] blur-[30px] opacity-0 group-hover:opacity-100 transition-all" />
                                                 <div className="relative bg-card border border-border rounded-[3rem] p-10 shadow-2xl space-y-8 hover:border-blue-500 transition-all overflow-hidden">
                                                     <div className="flex justify-between items-start">
@@ -120,7 +132,9 @@ export default function VolleyballPage() {
                                                                 {player.captain && <div className="text-[10px] font-black uppercase tracking-widest text-primary italic">TEAM CAPTAIN</div>}
                                                             </div>
                                                         </div>
-                                                        <div className="w-14 h-14 bg-muted rounded-2xl flex items-center justify-center font-black text-xl text-blue-500/40">#{pIdx + 1}</div>
+                                                        {player.number != null && (
+                                                            <div className="w-14 h-14 bg-muted rounded-2xl flex items-center justify-center font-black text-xl text-blue-500/40">#{player.number}</div>
+                                                        )}
                                                     </div>
                                                     {player.status && (
                                                         <div className="px-6 py-2 bg-blue-500/10 rounded-full border border-blue-500/20 text-[10px] font-black uppercase tracking-widest text-blue-500 w-fit">

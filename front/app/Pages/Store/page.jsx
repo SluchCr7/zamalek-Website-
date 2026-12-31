@@ -54,7 +54,7 @@ export default function StoreComingSoon() {
             className="inline-flex items-center gap-4 px-10 py-4 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-black uppercase tracking-[0.4em] mb-4"
           >
             <Crown size={18} fill="currentColor" />
-            <span>The Royal Collection 2024</span>
+            <span>The Royal Collection 2025/26</span>
           </motion.div>
 
           <div className="space-y-8">
@@ -87,7 +87,7 @@ export default function StoreComingSoon() {
                   />
                 </div>
               ))}
-              <div className="w-16 h-16 rounded-full border-4 border-background bg-primary text-foreground flex items-center justify-center font-black text-xs z-10 shadow-lg">
+              <div className="w-16 h-16 rounded-full border-4 border-background bg-primary text-primary-foreground flex items-center justify-center font-black text-xs z-10 shadow-lg">
                 +15K
               </div>
             </div>
@@ -104,8 +104,8 @@ export default function StoreComingSoon() {
             <h2 className="text-4xl md:text-6xl font-black font-heading tracking-tighter italic uppercase">تـسـريـبـات <span className="text-primary italic">الـمـوسـم</span></h2>
           </div>
           <div className="flex gap-4">
-            <button className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center hover:bg-primary transition-all"><ChevronRight size={24} /></button>
-            <button className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center hover:bg-primary transition-all"><ChevronLeft size={24} /></button>
+            <button className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><ChevronRight size={24} /></button>
+            <button className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><ChevronLeft size={24} /></button>
           </div>
         </header>
 
@@ -141,7 +141,7 @@ export default function StoreComingSoon() {
                   />
                   <button
                     type="submit"
-                    className="h-16 px-12 bg-primary text-foreground rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/40 hover:-translate-y-1 transition-all flex items-center justify-center gap-4"
+                    className="h-16 px-12 bg-primary text-primary-foreground rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl shadow-primary/40 hover:-translate-y-1 transition-all flex items-center justify-center gap-4"
                   >
                     <span>تفعيل الاشتراك</span>
                     <ArrowRight size={18} />

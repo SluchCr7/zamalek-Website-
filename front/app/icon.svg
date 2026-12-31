@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="zscShieldBorder" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E31B23"/>
+      <stop offset="100%" stop-color="#9B1016"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield Base -->
+  <path d="M32 3L56 12V31C56 46.2 45.8 57.5 32 61C18.2 57.5 8 46.2 8 31V12L32 3Z" fill="#FFFFFF" stroke="url(#zscShieldBorder)" stroke-width="3.5"/>
+  <!-- Inner Shield Frame -->
+  <path d="M32 7.5L51.5 14.8V30.8C51.5 43.3 43.2 52.8 32 56C20.8 52.8 12.5 43.3 12.5 30.8V14.8L32 7.5Z" fill="#FFFFFF" stroke="#E31B23" stroke-width="1.5"/>
+  <!-- Iconic Zamalek Twin Red Stripes -->
+  <rect x="13.5" y="29" width="37" height="4.5" fill="#E31B23"/>
+  <rect x="13.5" y="36.5" width="37" height="4.5" fill="#E31B23"/>
+  <!-- Stylized Royal Archer Bow & Arrow Crest -->
+  <path d="M24 25.5C28 19.5 35 17.5 40 21.5" stroke="#0B0C10" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M21 23L42 17" stroke="#0B0C10" stroke-width="2" stroke-linecap="round"/>
+  <path d="M38 15.5L43 16.8L39.5 20.8" stroke="#E31B23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="18.5" r="2.3" fill="#0B0C10"/>
+  <!-- 1911 Heritage Base Accent -->
+  <path d="M24 47.5H40" stroke="#0B0C10" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

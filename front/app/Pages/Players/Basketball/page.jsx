@@ -18,7 +18,7 @@ export default function BasketballPage() {
     const teams = zamalekBasketballDec2025.roster;
 
     return (
-        <div className="min-h-screen bg-background text-foreground" dir="rtl">
+        <div className="min-h-screen w-full bg-background text-foreground" dir="rtl">
 
             {/* Cinematic Hero */}
             <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
@@ -66,6 +66,18 @@ export default function BasketballPage() {
                 </div>
             </section>
 
+            <aside className="container mx-auto px-4 pt-6" aria-label="تاريخ بيانات الفريق">
+                <div className="mx-auto flex max-w-5xl items-start gap-3 rounded-2xl border border-amber-500/25 bg-amber-500/5 p-4 text-right">
+                    <Calendar size={18} className="mt-0.5 shrink-0 text-amber-600" />
+                    <div className="space-y-1">
+                        <p className="text-sm font-black">بيانات قائمة موسم {zamalekBasketballDec2025.season}</p>
+                        <p className="text-xs leading-6 text-muted-foreground">
+                            آخر تحديث مسجل: {zamalekBasketballDec2025.lastUpdate}. هذه قائمة ثابتة وليست تحديثاً مباشراً، ولا تتضمن إحصاءات فردية موثقة.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
             {/* Navigation Filter */}
             <section className="sticky top-20 z-[50] bg-background/80 backdrop-blur-3xl border-b border-border py-6">
                 <div className="container mx-auto px-4 flex justify-center gap-6">
@@ -108,8 +120,8 @@ export default function BasketballPage() {
                                     </header>
 
                                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                                        {players.map((player, pIdx) => (
-                                            <div key={pIdx} className="group relative">
+                                        {players.map((player) => (
+                                            <div key={player.name} className="group relative">
                                                 <div className="absolute inset-0 bg-orange-500/10 rounded-[3rem] blur-[30px] opacity-0 group-hover:opacity-100 transition-all" />
                                                 <div className="relative bg-card border border-border rounded-[3rem] p-10 shadow-2xl space-y-8 hover:border-orange-500 transition-all overflow-hidden group">
                                                     <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 rounded-bl-[3rem] group-hover:bg-orange-500 transition-all flex items-center justify-center translate-x-12 -translate-y-12 group-hover:translate-x-0 group-hover:translate-y-0">
@@ -127,7 +139,9 @@ export default function BasketballPage() {
                                                     )}
                                                     <div className="flex items-center justify-between pt-6 border-t border-border mt-auto">
                                                         <span className="text-[10px] font-black uppercase tracking-widest opacity-20">{player.status || 'Active Roster'}</span>
-                                                        <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center font-black text-xs">#{pIdx + 1}</div>
+                                                        {player.number != null && (
+                                                            <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center font-black text-xs">#{player.number}</div>
+                                                        )}
                                                     </div>
                                                 </div>
                                             </div>

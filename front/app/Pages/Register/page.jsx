@@ -142,7 +142,7 @@ export default function RegisterPage() {
             <motion.button
               whileTap={{ scale: 0.98 }}
               disabled={loading}
-              className="w-full h-20 bg-primary text-foreground rounded-3xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl shadow-primary/40 flex items-center justify-center gap-4 hover:-translate-y-1 transition-all disabled:opacity-50"
+              className="w-full h-20 bg-primary text-primary-foreground rounded-3xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl shadow-primary/40 flex items-center justify-center gap-4 hover:-translate-y-1 transition-all disabled:opacity-50"
             >
               {loading ? (
                 <div className="w-6 h-6 border-2 border-foreground/20 border-t-white rounded-full animate-spin" />

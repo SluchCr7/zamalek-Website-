@@ -82,7 +82,7 @@ export default function ContactPage() {
               <h3 className="text-sm font-black uppercase tracking-[0.2em] opacity-40">تابعنا على المنصات</h3>
               <div className="flex flex-wrap gap-4">
                 {[Instagram, Twitter, Facebook, Youtube].map((Icon, i) => (
-                  <a key={i} href="#" className="w-14 h-14 rounded-2xl bg-muted text-foreground flex items-center justify-center hover:bg-primary hover:text-foreground transition-all hover:-translate-y-1">
+                  <a key={i} href="#" className="w-14 h-14 rounded-2xl bg-muted text-foreground flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all hover:-translate-y-1">
                     <Icon size={24} />
                   </a>
                 ))}
@@ -133,7 +133,7 @@ export default function ContactPage() {
                     <textarea rows="6" placeholder="اكتب استفسارك هنا بالتفصيل..." className="w-full bg-muted/30 border-2 border-border rounded-[2.5rem] p-8 focus:border-primary focus:outline-none focus:bg-card transition-all font-bold" />
                   </div>
 
-                  <button className="w-full h-20 bg-primary text-foreground rounded-3xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl shadow-primary/40 flex items-center justify-center gap-4 hover:-translate-y-1 transition-all group">
+                  <button className="w-full h-20 bg-primary text-primary-foreground rounded-3xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl shadow-primary/40 flex items-center justify-center gap-4 hover:-translate-y-1 transition-all group">
                     <span>إرسال الطلب</span>
                     <Send size={18} className="group-hover:translate-x-[-10px] transition-transform" />
                   </button>

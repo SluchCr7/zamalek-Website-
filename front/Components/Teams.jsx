@@ -163,7 +163,7 @@ function TeamAccordionCard({ team, isHovered, setHovered }) {
         flex: isHovered ? 5 : 1,
       }}
       transition={{ type: "spring", bounce: 0.1, duration: 0.8 }}
-      className={`relative h-full rounded-3xl overflow-hidden cursor-pointer group bg-black border ${isHovered ? 'border-primary/50 shadow-[0_0_30px_rgba(227,27,35,0.2)]' : 'border-foreground/10'} focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary`}
+      className={`relative h-full rounded-3xl overflow-hidden cursor-pointer group bg-zinc-950 border ${isHovered ? 'border-primary shadow-[0_0_30px_var(--kit-glow)]' : 'border-border'} focus-within:border-primary focus-within:ring-2 focus-within:ring-primary`}
     >
       <Link 
         href={team.link} 
@@ -171,20 +171,21 @@ function TeamAccordionCard({ team, isHovered, setHovered }) {
         onFocus={() => setHovered(team.id)}
       >
         {/* Background Image Layer */}
-        <div className="absolute inset-0 z-0 h-full w-[800px] md:w-full">
+        <div className="absolute inset-0 z-0 h-full w-full">
           <Image
             src={team.img}
             alt={team.title}
             fill
-            className={`object-cover transition-all duration-[1.5s] ${isHovered ? 'scale-105 filter-none opacity-100' : 'scale-100 grayscale brightness-50 opacity-40'}`}
+            sizes="(max-width: 768px) 100vw, 40vw"
+            className={`object-cover transition-all duration-700 ${isHovered ? 'scale-105 filter-none opacity-100' : 'scale-100 grayscale brightness-50 opacity-50'}`}
           />
           {/* Gradient Overlay based on Team Color */}
-          <div className={`absolute inset-0 bg-gradient-to-t ${team.color} mix-blend-multiply transition-opacity duration-1000 ${isHovered ? 'opacity-80' : 'opacity-20'}`} />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+          <div className={`absolute inset-0 bg-gradient-to-t ${team.color} mix-blend-multiply transition-opacity duration-700 ${isHovered ? 'opacity-75' : 'opacity-30'}`} />
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent" />
         </div>
 
         {/* Content Container */}
-        <div className="absolute inset-0 z-10 flex flex-col justify-end p-6 md:p-8">
+        <div className="absolute inset-0 z-10 flex flex-col justify-end p-6 md:p-8 text-white">
           
           <div className="relative w-full h-full flex flex-col justify-end">
             {/* Top Indicator / Category Badge (Shows when expanded) */}
@@ -194,10 +195,10 @@ function TeamAccordionCard({ team, isHovered, setHovered }) {
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4 }}
+                  transition={{ duration: 0.35 }}
                   className="absolute top-0 right-0"
                 >
-                  <div className="px-4 py-2 bg-foreground/10 backdrop-blur-xl border border-foreground/20 rounded-xl text-foreground text-[11px] font-black uppercase tracking-[0.2em] flex items-center gap-2">
+                  <div className="px-4 py-2 bg-black/60 backdrop-blur-xl border border-white/20 rounded-xl text-white text-[11px] font-black uppercase tracking-[0.2em] flex items-center gap-2">
                     <Icon size={14} className="text-primary" />
                     <span>{team.category}</span>
                   </div>
@@ -208,25 +209,24 @@ function TeamAccordionCard({ team, isHovered, setHovered }) {
             <div className="flex items-end justify-between w-full h-full">
               {/* Titles - Vertical when collapsed, Horizontal/Normal when expanded */}
               <div className={`h-full flex ${isHovered ? 'flex-col justify-end whitespace-normal' : 'flex-col justify-end items-center whitespace-nowrap'}`}>
-                {/* Collapsed Vertical Title */}
-                <span className={`block md:hidden sm:hidden absolute bottom-8 right-1/2 translate-x-1/2 text-2xl font-black text-foreground/50 -rotate-90 origin-bottom transition-all duration-500 ${isHovered ? 'opacity-0 scale-0' : 'opacity-100 scale-100'}`}>
+                <span className={`block md:hidden absolute bottom-8 right-1/2 translate-x-1/2 text-xl font-black text-white/75 -rotate-90 origin-bottom transition-all duration-300 ${isHovered ? 'opacity-0 scale-0' : 'opacity-100 scale-100'}`}>
                    {team.title}
                 </span>
                 
-                <span className={`hidden md:block absolute bottom-12 right-1/2 translate-x-1/2 text-3xl font-black text-foreground/50 -rotate-90 origin-center tracking-widest transition-all duration-500 ${isHovered ? 'opacity-0 scale-0' : 'opacity-100 scale-100'}`}>
+                <span className={`hidden md:block absolute bottom-12 right-1/2 translate-x-1/2 text-2xl font-black text-white/75 -rotate-90 origin-center tracking-widest transition-all duration-300 ${isHovered ? 'opacity-0 scale-0' : 'opacity-100 scale-100'}`}>
                    {team.title}
                 </span>
 
                 {/* Expanded Title */}
                 <motion.div
-                  animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 20 }}
-                  transition={{ duration: 0.4 }}
+                  animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 16 }}
+                  transition={{ duration: 0.3 }}
                   className={`${isHovered ? 'block' : 'hidden'}`}
                 >
-                  <h3 className="text-4xl md:text-5xl font-black font-heading text-foreground italic tracking-tight leading-none mb-3 drop-shadow-xl w-[300px]">
+                  <h3 className="text-3xl md:text-5xl font-black font-heading text-white italic tracking-tight leading-none mb-2 drop-shadow-xl">
                     {team.title}
                   </h3>
-                  <p className="text-base text-foreground/70 font-bold border-r-2 border-primary pr-3">
+                  <p className="text-sm md:text-base text-white/80 font-bold border-r-2 border-primary pr-3">
                     {team.subtitle}
                   </p>
                 </motion.div>
@@ -235,10 +235,10 @@ function TeamAccordionCard({ team, isHovered, setHovered }) {
               {/* Action Button */}
               <motion.div
                 animate={{ opacity: isHovered ? 1 : 0, scale: isHovered ? 1 : 0 }}
-                transition={{ duration: 0.4, delay: 0.2 }}
-                className={`w-14 h-14 rounded-full bg-primary flex items-center justify-center text-foreground shrink-0 group-hover:scale-110 transition-transform ${isHovered ? 'block' : 'hidden md:hidden'}`}
+                transition={{ duration: 0.3, delay: 0.1 }}
+                className={`w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground shrink-0 group-hover:scale-110 transition-transform ${isHovered ? 'flex' : 'hidden'}`}
               >
-                <ArrowUpRight size={24} />
+                <ArrowUpRight size={22} />
               </motion.div>
             </div>
           </div>

@@ -927,14 +927,172 @@ export const zamalekCoachingStaff = [
 export const placeholderImage = "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png"
 
 export const sponsers = [
-  "/Sponsers/Coca.png",
   "/Sponsers/nile.png",
-  "/Sponsers/oniro.png",
+  { light: "/nike.png", dark: "/nikewhite.png" },
   "/Sponsers/regina.png",
+  "/Sponsers/oniro.png",
   "/Sponsers/seven.png",
+  "/Sponsers/Coca.png",
   "/Sponsers/travx.png",
-  { light: "/nike.png", dark: "/nikewhite.png" }
-]
+  "/Sponsers/dream2000.png",
+];
+
+export const sponsorCategories = [
+  {
+    id: "main",
+    title: "الراعي الرئيسي",
+    titleEn: "Main Shirt Sponsor",
+    subtitle: "الشريك العقاري الاستراتيجي والراعي الرئيسي لقميص القلعة البيضاء",
+    items: [
+      {
+        id: "nile-developments",
+        name: "النيل للتطوير العقاري",
+        nameEn: "Nile Developments",
+        category: "main",
+        role: "الراعي الرئيسي — صدر القميص",
+        sector: "التطوير العقاري",
+        placement: "مقدمة القميص الرسمي",
+        logo: "/Sponsers/nile.png",
+        invertOnLight: true,
+        description:
+          "الشريك العقاري الأول والراعي الرئيسي لنادي الزمالك، يظهر شعارها في صدارة القميص الرسمي للفريق الأول لكرة القدم.",
+      },
+    ],
+  },
+  {
+    id: "kit",
+    title: "الشريك الفني ومصنّع الأطقم",
+    titleEn: "Official Kit Manufacturer",
+    subtitle: "تصميم وتوريد أطقم المباريات والتدريب لكافة فرق النادي",
+    items: [
+      {
+        id: "nike",
+        name: "نايك",
+        nameEn: "Nike",
+        category: "kit",
+        role: "المورّد الرسمي للأطقم الرياضية",
+        sector: "الملابس والمعدات الرياضية",
+        placement: "القميص الأساسي والاحتياطي والثالث والتدريب",
+        logoLight: "/nike.png",
+        logoDark: "/nikewhite.png",
+        invertOnLight: false,
+        description:
+          "العلامة الرياضية العالمية المسؤولة عن تصميم وتوريد أطقم المباريات والملابس الرياضية الرسمية لفرق نادي الزمالك.",
+      },
+    ],
+  },
+  {
+    id: "official",
+    title: "الشركاء الرسميون",
+    titleEn: "Official Partners",
+    subtitle: "شركاء قميص نادي الزمالك والقطاعات الغذائية والمالية والطاقة",
+    items: [
+      {
+        id: "regina",
+        name: "رجينا",
+        nameEn: "Regina Pasta",
+        category: "official",
+        role: "الراعي الغذائي الرسمي",
+        sector: "الصناعات الغذائية",
+        placement: "أعلى صدر القميص",
+        logo: "/Sponsers/regina.png",
+        invertOnLight: false,
+        description:
+          "شراكة ممتدة لعدة مواسم مع مجموعة رجينا الغذائية لدعم فرق نادي الزمالك الرياضية.",
+      },
+      {
+        id: "oniro",
+        name: "أونيرو — إيديتا",
+        nameEn: "Oniro (Edita)",
+        category: "official",
+        role: "شريك رسمي — ظهر القميص",
+        sector: "الصناعات الغذائية",
+        placement: "أعلى ظهر القميص",
+        logo: "/Sponsers/oniro.png",
+        invertOnLight: true,
+        description:
+          "علامة أونيرو التابعة لشركة إيديتا للصناعات الغذائية، وشريك رسمي بارز على قميص الفريق الأول والحملات الإعلانية.",
+      },
+      {
+        id: "seven",
+        name: "سفن — 7even",
+        nameEn: "7even (Beltone)",
+        category: "official",
+        role: "شريك التمويل الاستهلاكي الرسمي",
+        sector: "التكنولوجيا المالية والتمويل",
+        placement: "أعلى ظهر القميص",
+        logo: "/Sponsers/seven.png",
+        invertOnLight: false,
+        darkPlatePreferred: true,
+        description:
+          "شركة التمويل الاستهلاكي التابعة لمجموعة بلتون القابضة وأحد الشركاء الرسميين على قميص نادي الزمالك.",
+      },
+      {
+        id: "coca-cola",
+        name: "كوكاكولا",
+        nameEn: "Coca-Cola",
+        category: "official",
+        role: "شريك المشروبات الرسمي",
+        sector: "المشروبات العالمية",
+        placement: "أسفل ظهر القميص واللوحات الإعلانية",
+        logo: "/Sponsers/Coca.png",
+        invertOnLight: false,
+        description:
+          "الشريك الرسمي للمشروبات الغازية ضمن منظومة الرعاية التجارية لنادي الزمالك.",
+      },
+      {
+        id: "fury",
+        name: "فيوري للطاقة",
+        nameEn: "Fury Energy Drink",
+        category: "official",
+        role: "مشروب الطاقة الرسمي (عقد 3 سنوات)",
+        sector: "مشروبات الطاقة — Coca-Cola HBC",
+        placement: "أكمام القميص وشاشات الاستاد",
+        logo: "/Sponsers/Coca.png",
+        brandBadge: "FURY ENERGY",
+        invertOnLight: false,
+        description:
+          "عقد شراكة رسمي لمدة 3 مواسم كمشروب الطاقة الرسمي لنادي الزمالك، تابع لمحفظة كوكاكولا HBC مصر.",
+      },
+    ],
+  },
+  {
+    id: "commercial",
+    title: "الشركاء التجاريون والاستراتيجيون",
+    titleEn: "Commercial Partners",
+    subtitle: "شراكات قطاع التجزئة والتكنولوجيا والسياحة والانتقالات",
+    items: [
+      {
+        id: "dream-2000",
+        name: "دريم 2000",
+        nameEn: "Dream 2000",
+        category: "commercial",
+        role: "شريك التجزئة والإلكترونيات (4 مواسم)",
+        sector: "الإلكترونيات والاتصالات",
+        placement: "القميص والمنصات الرقمية",
+        logo: "/Sponsers/dream2000.png",
+        invertOnLight: false,
+        lightPlatePreferred: true,
+        description:
+          "اتفاقية شراكة استراتيجية لمدة 4 مواسم بين نادي الزمالك وشركة دريم 2000 الرائدة في مجال الإلكترونيات والهواتف الذكية.",
+      },
+      {
+        id: "travx",
+        name: "ترافيكس للسياحة",
+        nameEn: "TravX Premium Travel",
+        category: "commercial",
+        role: "شريك السفر والسياحة الرسمي",
+        sector: "السياحة والخدمات اللوجستية",
+        placement: "قميص الفريق وبعثات النادي",
+        logo: "/Sponsers/travx.png",
+        invertOnLight: false,
+        darkPlatePreferred: true,
+        description:
+          "الشريك السياحي الرسمي لنادي الزمالك والمسؤول عن دعم الخدمات السياحية وتنقلات بعثات القلعة البيضاء.",
+      },
+    ],
+  },
+];
 
 export const zamalekPresidents = [
   {
@@ -2048,4 +2206,143 @@ export const zamalekChannelData = {
       "أحمد جمال",
     ]
   },
+};
+
+export const cairoStadiumData = {
+  nameAr: "استاد القاهرة الدولي",
+  nameEn: "Cairo International Stadium",
+  formerNameAr: "استاد ناصر (1960)",
+  locationAr: "مدينة نصر، القاهرة، جمهورية مصر العربية",
+  coordinates: { lat: 30.0691, lng: 31.3122 },
+  capacity: 75000,
+  historicalCapacity: "100,000+ (قبل التحديث إلى مقاعد مرقمة)",
+  openedDate: "23 يوليو 1960",
+  constructionYears: "1955 – 1960",
+  architect: "فيرنر مارش (Werner March) — مصمم الاستاد الأولمبي في برلين",
+  engineeringFirm: "ACE محرم باخوم (د. ميشيل باخوم)",
+  pitchDimensions: "105 × 68 متر — عشب طبيعي هجين",
+  surface: "عشب طبيعي ومضمار ألعاب قوى أوليمبي",
+  renovations: [
+    {
+      year: "1958 – 1960",
+      title: "البناء والافتتاح التاريخي",
+      desc: "بدأت الأعمال الإنشائية عام 1955/1958 تحت إشراف المعماري الألماني فيرنر مارش، وافتتحه الرئيس جمال عبد الناصر رسمياً في 23 يوليو 1960 بالتزامن مع الذكرى الثامنة لثورة 23 يوليو تحت اسم «استاد ناصر».",
+      image: "/stadium/cairo-stadium-1960.jpg",
+    },
+    {
+      year: "2005",
+      title: "التحديث الأولي الشامل (أمم إفريقيا 2006)",
+      desc: "شهد الاستاد تطويرًا جذريًا لتحويل المدرجات إلى مقاعد فردية مرقمة بسعة قاربت 75 ألف متفرج، وتحديث الإضاءة والغرف الفنية والمنصة الرئيسية استعداداً لبطولة كأس الأمم الإفريقية 2006.",
+      image: "/stadium/cairo-stadium-exterior.jpg",
+    },
+    {
+      year: "2019",
+      title: "الطفرة الحديثة (أمم إفريقيا 2019)",
+      desc: "تجديد شامل لأرضية الملعب وفق معايير الفيفا، مضمار أزرق عالمي، شاشات عرض عملاقة، بوابات إلكترونية، وغرف فاخرة لكبار الشخصيات والإعلاميين.",
+      image: "/stadium/cairo-stadium-2019.jpg",
+    },
+  ],
+  facilities: [
+    {
+      title: "السعة والمقاعد الأولمبية",
+      value: "75,000 مقعد",
+      desc: "مدرجات مقسمة إلى الدرجة الأولى والثانية والثالثة (يمين وشمال) والمقصورة الرئيسية الملكية.",
+    },
+    {
+      title: "أرضية اللعب والمضمار",
+      value: "105م × 68م",
+      desc: "أرضية عشب طبيعي بمعايير الاتحاد الدولي لكرة القدم (FIFA) محاطة بمضمار ألعاب قوى أزرق أولمبي من 8 حارات.",
+    },
+    {
+      title: "البنية الإعلامية والـ VIP",
+      value: "المركز الصحفي والمقصورة",
+      desc: "مقصورة كبار الزوار، غرف مؤتمرات صحفية، كابينات بث تلفزيوني، ونظام إضاءة LED عالي الكثافة للبث 4K.",
+    },
+    {
+      title: "المجمع الرياضي المحيط",
+      value: "القرية الأولمبية",
+      desc: "يضم الصالة المغطاة الدولية (التي شهدت تتويجات يد وسلة وطائرة الزمالك)، ومجمع حمامات السباحة وميادين الفروسية والدراجات.",
+    },
+  ],
+  memorableZamalekMatches: [
+    {
+      id: "rs-berkane-2024",
+      date: "19 مايو 2024",
+      competition: "نهائي كأس الكونفدرالية الإفريقية",
+      opponent: "نهضة بركان المغربي",
+      score: "1 - 0",
+      aggregate: "2 - 2 (التتويج بأفضلية الهدف خارج الأرض)",
+      scorer: "أحمد حمدي (الدقيقة 20)",
+      attendance: "70,000+ متفرج",
+      summary:
+        "ليلة بيضاء تاريخية اهتز فيها استاد القاهرة عن آخره؛ حسم الزمالك اللقب القاري الثاني في الكونفدرالية بهدف أحمد حمدي المتقن وسط لوحة جماهيرية مهيبة.",
+    },
+    {
+      id: "raja-2002",
+      date: "13 ديسمبر 2002",
+      competition: "نهائي دوري أبطال إفريقيا",
+      opponent: "الرجاء البيضاوي المغربي",
+      score: "1 - 0",
+      aggregate: "1 - 0",
+      scorer: "تامر عبد الحميد (الدقيقة 45+2)",
+      attendance: "75,000+ متفرج",
+      summary:
+        "تُوج الزمالك بلقبه الخامس التاريخي في دوري أبطال إفريقيا بصاروخية تامر عبد الحميد التي هزت شباك الرجاء في أمسية لا تُنسى في تاريخ الكرة المصرية.",
+    },
+    {
+      id: "shooting-stars-1996",
+      date: "13 ديسمبر 1996",
+      competition: "نهائي دوري أبطال إفريقيا",
+      opponent: "شوتينغ ستارز النيجيري",
+      score: "2 - 1 (5 - 4 ركلات ترجيح)",
+      aggregate: "3 - 3",
+      scorer: "مدحت عبد الهادي، أيمن منصور",
+      attendance: "80,000+ متفرج",
+      summary:
+        "ريمونتادا قارية مثيرة في استاد القاهرة ليصبح الزمالك أول نادٍ في تاريخ القارة السمراء يتوج بالبطولة الأغلى أربع مرات.",
+    },
+    {
+      id: "asante-kotoko-1993",
+      date: "10 ديسمبر 1993",
+      competition: "نهائي دوري أبطال إفريقيا",
+      opponent: "أشانتي كوتوكو الغاني",
+      score: "0 - 0 (7 - 6 ركلات ترجيح)",
+      aggregate: "0 - 0",
+      scorer: "حسم بركلات الترجيح",
+      attendance: "85,000+ متفرج",
+      summary:
+        "ماراثون عصيب أمام العملاق الغاني انتهى بتألق حارس الزمالك حسين السيد وتتويج الفرسان البيضاء بالنجمة الإفريقية الثالثة.",
+    },
+  ],
+  gallery: [
+    {
+      src: "/stadium/cairo-stadium-panorama.jpg",
+      title: "بانوراما استاد القاهرة الدولي",
+      caption: "إطلالة بانورامية كاملة للمدرجات والأرضية بسعة 75 ألف متفرج.",
+      era: "الحديث",
+    },
+    {
+      src: "/stadium/cairo-stadium-2019.jpg",
+      title: "تطوير 2019 والمضمار الأزرق",
+      caption: "الاستاد عقب التطوير الشامل لاستضافة كأس الأمم الإفريقية والمحافل القارية.",
+      era: "2019",
+    },
+    {
+      src: "/stadium/cairo-stadium-exterior.jpg",
+      title: "الليالي القارية تحت الأضواء الكاشفة",
+      caption: "أجواء المباريات الليلية في استاد القاهرة الدولي.",
+      era: "2006",
+    },
+    {
+      src: "/stadium/cairo-stadium-1960.jpg",
+      title: "افتتاح الاستاد التاريخي 1960",
+      caption: "صورة أرشيفية نادرة للاستاد عند افتتاحه عام 1960 بتصميم فيرنر مارش.",
+      era: "1960",
+    },
+  ],
+  transitGuide: [
+    { label: "أقرب محطة مترو", value: "محطة أرض المعارض / الاستاد (الخط الثالث)" },
+    { label: "المحاور الرئيسية", value: "محور صلاح سالم — طريق النصر — كوبري 6 أكتوبر" },
+    { label: "بوابات الجماهير", value: "بوابة طريق النصر (الدرجة الثالثة) — بوابة صلاح سالم (المقصورة والأولى)" },
+  ],
 };

@@ -73,7 +73,7 @@ export default function PhotosPage() {
               <button
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
-                className={`px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${activeFilter === cat ? 'bg-primary text-foreground shadow-xl shadow-primary/20' : 'hover:bg-muted opacity-60'
+                className={`px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${activeFilter === cat ? 'bg-primary text-primary-foreground shadow-xl shadow-primary/20' : 'hover:bg-muted opacity-60'
                   }`}
               >
                 {cat}
@@ -122,8 +122,8 @@ export default function PhotosPage() {
                 <h2 className="text-4xl md:text-6xl font-black font-heading tracking-tighter italic uppercase">أرشـيـف <span className="text-primary italic">الـمـلـوك</span></h2>
               </div>
               <div className="flex gap-4">
-                <button className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center hover:bg-primary transition-all"><ChevronRight size={24} /></button>
-                <button className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center hover:bg-primary transition-all"><ChevronLeft size={24} /></button>
+                <button className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><ChevronRight size={24} /></button>
+                <button className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all"><ChevronLeft size={24} /></button>
               </div>
             </header>
 
@@ -175,15 +175,15 @@ export default function PhotosPage() {
                 </div>
 
                 <div className="flex gap-4">
-                  <button className="h-16 w-16 bg-foreground/10 backdrop-blur-3xl border border-foreground/20 text-foreground rounded-2xl flex items-center justify-center hover:bg-primary transition-all shadow-xl">
+                  <button className="h-16 w-16 bg-foreground/10 backdrop-blur-3xl border border-foreground/20 text-foreground rounded-2xl flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all shadow-xl">
                     <Download size={20} />
                   </button>
-                  <button className="h-16 w-16 bg-foreground/10 backdrop-blur-3xl border border-foreground/20 text-foreground rounded-2xl flex items-center justify-center hover:bg-primary transition-all shadow-xl">
+                  <button className="h-16 w-16 bg-foreground/10 backdrop-blur-3xl border border-foreground/20 text-foreground rounded-2xl flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all shadow-xl">
                     <Share2 size={20} />
                   </button>
                   <button
                     onClick={() => setSelectedImage(null)}
-                    className="h-16 px-10 bg-foreground text-background rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-primary hover:text-foreground transition-all shadow-xl"
+                    className="h-16 px-10 bg-foreground text-background rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-primary hover:text-primary-foreground transition-all shadow-xl"
                   >
                     CLOSE ARCHIVE
                   </button>
@@ -220,7 +220,7 @@ function PhotoCard({ img, index, onClick, isArchive }) {
           <div className="text-foreground font-black font-heading text-lg uppercase tracking-tight italic">{img.title}</div>
           <div className="text-[8px] font-black uppercase text-foreground/60 tracking-widest">{img.year || img.category}</div>
         </div>
-        <div className="w-12 h-12 rounded-2xl bg-primary text-foreground flex items-center justify-center shadow-lg">
+        <div className="w-12 h-12 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shadow-lg">
           <Maximize2 size={18} />
         </div>
       </div>

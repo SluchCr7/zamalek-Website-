@@ -4,16 +4,20 @@ import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useParams } from 'next/navigation';
 import { Calendar, User, Share2, Bookmark, ArrowRight, MessageSquare, Clock, Shield, Newspaper, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { useNews } from '@/app/hooks/useNews';
+import { newsList } from '@/utils/data';
 
-export default function NewsDetailPage({ params }) {
-  const { id } = params;
-  const { news } = useNews();
+export default function NewsDetailPage() {
+  const params = useParams();
+  const id = params?.id;
+  const { news: backendNews } = useNews();
+  const news = backendNews?.length > 0 ? backendNews : newsList;
   const [article, setArticle] = useState(null);
 
   useEffect(() => {
-    const selected = news.find((n) => n._id === id || n.id === Number(id)) || news[0];
+    const selected = news.find((n) => String(n._id) === String(id) || String(n.id) === String(id)) || news[0];
     setArticle(selected);
   }, [id, news]);
 
@@ -89,7 +93,7 @@ export default function NewsDetailPage({ params }) {
               <div className="text-[9px] font-black uppercase tracking-widest rotate-90 origin-left opacity-20 whitespace-nowrap mb-24">Share Article</div>
               <div className="flex flex-col gap-4">
                 {[Share2, Bookmark, MessageSquare].map((Icon, idx) => (
-                  <button key={idx} className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center hover:bg-primary hover:text-foreground hover:border-primary transition-all shadow-xl group">
+                  <button key={idx} className="w-16 h-16 rounded-2xl border border-border flex items-center justify-center hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all shadow-xl group">
                     <Icon size={20} className="opacity-40 group-hover:opacity-100" />
                   </button>
                 ))}
@@ -169,7 +173,7 @@ export default function NewsDetailPage({ params }) {
 
             {/* Newsletter Sidebar */}
             <div className="p-10 bg-primary/2 rounded-[4rem] border border-primary/10 shadow-2xl space-y-8 text-center">
-              <div className="w-16 h-16 bg-primary text-foreground rounded-[2rem] flex items-center justify-center mx-auto shadow-xl shadow-primary/20">
+              <div className="w-16 h-16 bg-primary text-primary-foreground rounded-[2rem] flex items-center justify-center mx-auto shadow-xl shadow-primary/20">
                 <Newspaper size={24} />
               </div>
               <div className="space-y-2">
@@ -178,7 +182,7 @@ export default function NewsDetailPage({ params }) {
               </div>
               <form className="space-y-3">
                 <input type="email" placeholder="بريدك الإلكتروني" className="w-full h-14 bg-background border border-border rounded-2xl px-6 text-xs font-bold outline-none focus:border-primary transition-all text-center" />
-                <button className="w-full h-14 bg-primary text-foreground rounded-2xl font-black text-[10px] uppercase tracking-widest hover:scale-105 transition-all">JOIN THE JOURNEY</button>
+                <button className="w-full h-14 bg-primary text-primary-foreground rounded-2xl font-black text-[10px] uppercase tracking-widest hover:scale-105 transition-all">JOIN THE JOURNEY</button>
               </form>
             </div>
 

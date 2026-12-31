@@ -110,16 +110,16 @@ function BranchRow({ branch, index }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
 
           <div className="absolute bottom-10 right-10 flex gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-foreground/10 backdrop-blur-xl border border-foreground/20 flex items-center justify-center text-foreground cursor-pointer hover:bg-primary transition-all">
+            <div className="w-14 h-14 rounded-2xl bg-foreground/10 backdrop-blur-xl border border-foreground/20 flex items-center justify-center text-foreground cursor-pointer hover:bg-primary hover:text-primary-foreground transition-all">
               <Navigation size={24} />
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-foreground/10 backdrop-blur-xl border border-foreground/20 flex items-center justify-center text-foreground cursor-pointer hover:bg-primary transition-all">
+            <div className="w-14 h-14 rounded-2xl bg-foreground/10 backdrop-blur-xl border border-foreground/20 flex items-center justify-center text-foreground cursor-pointer hover:bg-primary hover:text-primary-foreground transition-all">
               <Globe size={24} />
             </div>
           </div>
 
           {branch.status && (
-            <div className="absolute top-10 right-10 flex items-center gap-3 px-6 py-2 bg-primary/90 text-foreground rounded-full text-[10px] font-black uppercase tracking-widest shadow-2xl">
+            <div className="absolute top-10 right-10 flex items-center gap-3 px-6 py-2 bg-primary/90 text-primary-foreground rounded-full text-[10px] font-black uppercase tracking-widest shadow-2xl">
               <Construction size={14} className="animate-pulse" />
               <span>{branch.status}</span>
             </div>
@@ -153,7 +153,7 @@ function BranchRow({ branch, index }) {
         <div className="grid grid-cols-2 gap-6">
           {branch.features.map((feature, i) => (
             <div key={i} className="flex items-center gap-4 group cursor-default">
-              <div className="w-3 h-3 rounded-full bg-primary/20 group-hover:bg-primary transition-all" />
+              <div className="w-3 h-3 rounded-full bg-primary/20 group-hover:bg-primary hover:text-primary-foreground transition-all" />
               <span className="text-xs font-black uppercase tracking-widest opacity-60 group-hover:opacity-100 transition-all">{feature}</span>
             </div>
           ))}

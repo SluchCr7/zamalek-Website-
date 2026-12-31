@@ -73,7 +73,7 @@ export default function PlayerProfilePage() {
       <div className="min-h-screen w-full flex flex-col items-center justify-center bg-background text-foreground gap-6">
         <div className="text-9xl font-black text-muted opacity-20">404</div>
         <h2 className="text-3xl font-bold">اللاعب غير موجود</h2>
-        <Link href="/Pages/Players/Football" className="px-8 py-3 bg-primary text-foreground rounded-xl font-bold hover:bg-primary/80 transition-colors">
+        <Link href="/Pages/Players/Football" className="px-8 py-3 bg-primary text-primary-foreground rounded-xl font-bold hover:bg-primary/80 transition-colors">
           عودة للقائمة
         </Link>
       </div>
@@ -103,7 +103,7 @@ export default function PlayerProfilePage() {
     <div className="min-h-screen w-full bg-background text-foreground pb-24" dir="rtl">
 
       {/* Pro Minimalist Hero Spotlight */}
-      <section className="relative pt-32 pb-16 overflow-hidden bg-neutral-950 border-b border-border">
+      <section className="relative pt-32 pb-16 overflow-hidden bg-zinc-950 text-white border-b border-border">
         {/* Ambient Grid Background */}
         <div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px] opacity-40"></div>
         <div className="absolute top-0 right-0 w-[500px] h-[300px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
@@ -139,7 +139,7 @@ export default function PlayerProfilePage() {
                   <Heart size={16} className="text-primary" />
                   <span>المفضل لدى الجماهير</span>
                 </button>
-                <button className="h-12 w-12 bg-primary text-foreground rounded-xl flex items-center justify-center hover:opacity-90 shadow-lg shadow-primary/20 transition-all">
+                <button className="h-12 w-12 bg-primary text-primary-foreground rounded-xl flex items-center justify-center hover:opacity-90 shadow-lg shadow-primary/20 transition-all">
                   <Share2 size={16} />
                 </button>
               </div>

@@ -33,7 +33,7 @@ export default function MuseumPage() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-slate-50 dark:bg-[#080808] text-foreground transition-colors duration-500 overflow-hidden w-full">
+    <div dir="rtl" className="min-h-screen bg-background text-foreground transition-colors duration-500 overflow-hidden w-full">
 
       {/* Royal Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
@@ -200,7 +200,7 @@ export default function MuseumPage() {
               </p>
 
               <Link href="/Pages/Photos">
-                <button className="px-12 py-6 rounded-[2rem] bg-foreground text-background font-black text-lg hover:bg-primary hover:text-foreground transition-all duration-500 flex items-center gap-4 group shadow-2xl">
+                <button className="px-12 py-6 rounded-[2rem] bg-foreground text-background font-black text-lg hover:bg-primary hover:text-primary-foreground transition-all duration-500 flex items-center gap-4 group shadow-2xl">
                   استكشف الأرشيف
                   <ArrowRight className="w-6 h-6 group-hover:translate-x-[-8px] transition-transform" />
                 </button>
@@ -243,7 +243,7 @@ export default function MuseumPage() {
               تراث الزمالك ملك لجماهيره. إذا كنت تمتلك أي مقتنى تاريخي ترغب في تخليده رقمياً، بادر بالاتصال بخبراء الأرشيف لدينا.
             </p>
             <Link href="/Pages/CallUs">
-              <button className="px-14 py-7 rounded-[2.5rem] bg-primary text-foreground font-black text-xl hover:shadow-[0_0_50px_rgba(227,27,35,0.4)] transition-all hover:-translate-y-2 active:scale-95">
+              <button className="px-14 py-7 rounded-[2.5rem] bg-primary text-primary-foreground font-black text-xl hover:shadow-[0_0_50px_rgba(227,27,35,0.4)] transition-all hover:-translate-y-2 active:scale-95">
                 تواصل مع لجنة التوثيق
               </button>
             </Link>

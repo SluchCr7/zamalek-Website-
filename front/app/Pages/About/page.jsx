@@ -108,7 +108,7 @@ export default function AboutPage() {
                 }`}
             >
               {/* Year Bubble */}
-              <div className="absolute right-1/2 translate-x-1/2 w-20 h-20 rounded-full border-4 border-background bg-primary text-foreground flex items-center justify-center font-black text-xl z-20 shadow-xl shadow-primary/20 hidden md:flex">
+              <div className="absolute right-1/2 translate-x-1/2 w-20 h-20 rounded-full border-4 border-background bg-primary text-primary-foreground flex items-center justify-center font-black text-xl z-20 shadow-xl shadow-primary/20 hidden md:flex">
                 {item.year}
               </div>
 
@@ -201,7 +201,7 @@ export default function AboutPage() {
             >
               <button
                 onClick={() => setSelectedHighlight(null)}
-                className="absolute top-8 left-8 w-12 h-12 rounded-full bg-muted/50 flex items-center justify-center hover:bg-primary hover:text-foreground transition-all z-10"
+                className="absolute top-8 left-8 w-12 h-12 rounded-full bg-muted/50 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all z-10"
               >
                 <X size={24} />
               </button>

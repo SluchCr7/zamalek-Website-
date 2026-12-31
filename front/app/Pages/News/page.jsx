@@ -80,7 +80,7 @@ export default function NewsPage() {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${activeCategory === cat ? 'bg-primary text-foreground shadow-lg' : 'hover:bg-muted opacity-60'
+                  className={`px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${activeCategory === cat ? 'bg-primary text-primary-foreground shadow-lg' : 'hover:bg-muted opacity-60'
                     }`}
                 >
                   {cat}

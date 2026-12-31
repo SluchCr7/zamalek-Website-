@@ -46,7 +46,7 @@ export default function VideosPage() {
               <Flame size={16} fill="currentColor" />
               <span>Trending Now</span>
               <span className="w-12 h-px bg-primary" />
-              <span className="text-foreground/60">Season 2024</span>
+              <span className="text-foreground/60">Season 2025/26</span>
             </div>
 
             <h1 className="text-5xl md:text-8xl font-black font-heading leading-tight italic">
@@ -62,7 +62,7 @@ export default function VideosPage() {
             <div className="flex flex-wrap gap-4 pt-4">
               <button
                 onClick={() => setSelectedVideo(featured)}
-                className="h-16 px-10 bg-primary text-foreground rounded-2xl font-black text-xs uppercase tracking-widest flex items-center gap-4 shadow-2xl shadow-primary/40 hover:-translate-y-1 transition-all"
+                className="h-16 px-10 bg-primary text-primary-foreground rounded-2xl font-black text-xs uppercase tracking-widest flex items-center gap-4 shadow-2xl shadow-primary/40 hover:-translate-y-1 transition-all"
               >
                 <Play size={20} fill="currentColor" />
                 <span>Watch Now</span>
@@ -132,7 +132,7 @@ export default function VideosPage() {
             >
               <button
                 onClick={() => setSelectedVideo(null)}
-                className="absolute top-8 left-8 w-12 h-12 rounded-full bg-foreground/10 backdrop-blur-3xl flex items-center justify-center hover:bg-primary transition-all z-50"
+                className="absolute top-8 left-8 w-12 h-12 rounded-full bg-foreground/10 backdrop-blur-3xl flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all z-50"
               >
                 <X size={24} className="text-foreground" />
               </button>
@@ -178,7 +178,7 @@ function VideoThumbnail({ video, onClick }) {
           className="object-cover transition-transform duration-700 group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
-          <div className="w-20 h-20 rounded-full bg-primary/90 text-foreground flex items-center justify-center scale-75 group-hover:scale-100 transition-transform shadow-2xl">
+          <div className="w-20 h-20 rounded-full bg-primary/90 text-primary-foreground flex items-center justify-center scale-75 group-hover:scale-100 transition-transform shadow-2xl">
             <Play size={32} fill="currentColor" className="mr-[-4px]" />
           </div>
         </div>

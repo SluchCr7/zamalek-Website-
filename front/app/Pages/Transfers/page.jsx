@@ -70,7 +70,7 @@ export default function TransfersPage() {
                   <button
                     onClick={() => setActiveSubTab('in')}
                     className={`px-6 py-2.5 rounded-xl text-xs font-black transition-all ${
-                      activeSubTab === 'in' ? 'bg-primary text-white shadow' : 'opacity-60 hover:opacity-100'
+                      activeSubTab === 'in' ? 'bg-primary text-primary-foreground shadow' : 'opacity-60 hover:opacity-100'
                     }`}
                   >
                     الوافدون الجدد ({incomings.length})
@@ -78,7 +78,7 @@ export default function TransfersPage() {
                   <button
                     onClick={() => setActiveSubTab('out')}
                     className={`px-6 py-2.5 rounded-xl text-xs font-black transition-all ${
-                      activeSubTab === 'out' ? 'bg-primary text-white shadow' : 'opacity-60 hover:opacity-100'
+                      activeSubTab === 'out' ? 'bg-primary text-primary-foreground shadow' : 'opacity-60 hover:opacity-100'
                     }`}
                   >
                     الراحلون عن الفريق ({outgoings.length})

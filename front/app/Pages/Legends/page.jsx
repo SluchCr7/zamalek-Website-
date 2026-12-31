@@ -89,7 +89,7 @@ export default function LegendsPage() {
             >
               <button
                 onClick={() => setSelectedLegend(null)}
-                className="absolute top-8 left-8 w-14 h-14 rounded-full bg-foreground/10 backdrop-blur-3xl flex items-center justify-center hover:bg-primary hover:text-foreground transition-all z-50 text-foreground"
+                className="absolute top-8 left-8 w-14 h-14 rounded-full bg-foreground/10 backdrop-blur-3xl flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all z-50 text-foreground"
               >
                 <X size={28} />
               </button>
