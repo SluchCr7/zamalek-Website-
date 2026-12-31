@@ -4,14 +4,22 @@ import { showAlert } from './alertSlice';
 
 const API_URL = process.env.NEXT_PUBLIC_BACK_URL;
 
-export const fetchNews = createAsyncThunk('news/fetchNews', async (_, { rejectWithValue }) => {
-  try {
-    const response = await axios.get(`${API_URL}/api/news`);
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(error.response?.data?.message || 'Failed to fetch news');
-  }
-});
+export const fetchNews = createAsyncThunk(
+  'news/fetchNews',
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${API_URL}/api/news`);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || 'Failed to fetch news',
+      );
+    }
+  },
+  {
+    condition: (_, { getState }) => !getState().news.loading,
+  },
+);
 
 export const addNews = createAsyncThunk(
   'news/addNews',

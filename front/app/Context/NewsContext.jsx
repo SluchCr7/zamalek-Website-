@@ -1,15 +1,13 @@
 'use client';
 
 import axios from 'axios';
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { useAlert } from './AlertContext';
-import { useAuth } from './AuthContext';
 
 export const NewsContext = createContext();
 export const useNews = () => useContext(NewsContext);
 
 export const NewsContextProvider = ({ children }) => {
-    const { user } = useAuth()
     const [news, setNews] = useState([])
     const [loading, setLoading] = useState(false)
     const { showAlert } = useAlert();
@@ -27,10 +25,6 @@ export const NewsContextProvider = ({ children }) => {
             setLoading(false)
         }
     }
-
-    useEffect(() => {
-        fetchNews()
-    }, [])
 
     const addNews = async (title, content, image) => {
         const formData = new FormData();

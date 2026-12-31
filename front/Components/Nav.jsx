@@ -96,7 +96,14 @@ export default function Nav({ openModalAll, setOpenModalAll }) {
   const searchInputRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
+    const handleScroll = () => {
+      const nextScrolled = window.scrollY > 40;
+      setScrolled((current) =>
+        current === nextScrolled ? current : nextScrolled,
+      );
+    };
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -196,7 +203,7 @@ export default function Nav({ openModalAll, setOpenModalAll }) {
       {/* Top Announcement Bar */}
       <div
         dir="rtl"
-        className={`fixed top-0 left-0 right-0 z-[101] bg-zinc-950 text-white text-xs py-2 px-4 border-b border-white/10 transition-transform duration-300 font-heading h-9 ${
+        className={`relative z-[101] w-full bg-zinc-950 text-white text-xs py-2 px-4 border-b border-white/10 transition-transform duration-300 font-heading h-9 ${
           scrolled ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
@@ -242,10 +249,10 @@ export default function Nav({ openModalAll, setOpenModalAll }) {
       <nav
         dir="rtl"
         aria-label="الملاحة الرئيسية"
-        className={`fixed w-full left-0 right-0 z-[100] transition-all duration-300 font-heading ${
+        className={`sticky top-0 w-full z-[100] transition-all duration-300 font-heading ${
           scrolled
-            ? 'top-0 py-2.5 bg-background/95 backdrop-blur-xl border-b border-border shadow-lg'
-            : 'top-9 py-3 bg-background/85 backdrop-blur-md border-b border-border/60'
+            ? 'py-2.5 bg-background/95 backdrop-blur-xl border-b border-border shadow-lg'
+            : 'py-3 bg-background/85 backdrop-blur-md border-b border-border/60'
         }`}
       >
         {/* Signature Zamalek Twin Stripes */}
@@ -260,7 +267,14 @@ export default function Nav({ openModalAll, setOpenModalAll }) {
               aria-label="الصفحة الرئيسية لنادي الزمالك"
             >
               <div className="relative w-11 h-11 md:w-12 md:h-12 transition-transform duration-300 group-hover:scale-105">
-                <Image src="/zsc.png" alt="شعار نادي الزمالك" fill className="object-contain" priority />
+                <Image
+                  src="/zsc.png"
+                  alt="شعار نادي الزمالك"
+                  fill
+                  sizes="(max-width: 768px) 44px, 48px"
+                  className="object-contain"
+                  priority
+                />
               </div>
               <div className="flex flex-col justify-center">
                 <div className="flex items-center gap-2">
@@ -500,7 +514,13 @@ export default function Nav({ openModalAll, setOpenModalAll }) {
               <div className="p-5 flex items-center justify-between border-b border-border bg-card">
                 <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-3">
                   <div className="relative w-9 h-9">
-                    <Image src="/zsc.png" alt="ZSC شعار" fill className="object-contain" />
+                    <Image
+                      src="/zsc.png"
+                      alt="ZSC شعار"
+                      fill
+                      sizes="36px"
+                      className="object-contain"
+                    />
                   </div>
                   <div>
                     <div className="text-base font-black text-foreground font-display">ZAMALEK SC</div>

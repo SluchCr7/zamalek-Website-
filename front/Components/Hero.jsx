@@ -12,7 +12,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative min-h-[88vh] pt-36 pb-16 overflow-hidden bg-zinc-950 text-white flex items-center"
+      className="relative min-h-[88vh] pt-9 pb-16 overflow-hidden bg-zinc-950 text-white flex items-center"
       dir="rtl"
     >
       {/* Layered Photography Background */}

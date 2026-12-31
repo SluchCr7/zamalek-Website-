@@ -2,7 +2,6 @@
 
 import axios from 'axios';
 import swal from 'sweetalert';
-import getData from '@/app/data/getAllDate';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { useAlert } from './AlertContext';
 
@@ -12,7 +11,6 @@ export const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
 
 export const AuthContextProvider = ({ children }) => {
-  const [users, setUsers] = useState([]);
   const [user, setUser] = useState(null);
   const [isLogin, setIsLogin] = useState(false);
   const [isAuthChecked, setIsAuthChecked] = useState(false);
@@ -183,10 +181,6 @@ export const AuthContextProvider = ({ children }) => {
     setIsAuthChecked(true);
   }, []);
 
-  useEffect(() => {
-    getData('auth', setUsers);
-  }, []);
-
   return (
     <AuthContext.Provider
       value={{
@@ -203,7 +197,6 @@ export const AuthContextProvider = ({ children }) => {
         isLogin,
         isAuthChecked,
         user,
-        users,
       }}
     >
       {children}
